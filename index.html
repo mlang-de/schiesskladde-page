@@ -356,80 +356,19 @@
     .trust-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
     .trust-card p  { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
 
-    /* ─── PREISE ─── */
-    .pricing-grid {
+    /* ─── EINBLICK (Bildschirmfotos) ─── */
+    .shots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
       align-items: start;
+      gap: 1.75rem;
     }
-
-    .pricing-card {
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      background: var(--bg);
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .pricing-card.featured { border-color: var(--navy); box-shadow: var(--shadow-md); }
-
-    .pricing-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--navy);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.8rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .pricing-card h3    { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
-    .pricing-desc       { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
-    .pricing-price      { font-size: 2.1rem; font-weight: 800; color: var(--navy); margin-bottom: 0.25rem; }
-    .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
-    .pricing-note       { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1.25rem; }
-
-    .pricing-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .pricing-list li {
-      font-size: 0.88rem;
-      color: var(--text);
-      padding-left: 1.4rem;
-      position: relative;
-    }
-
-    .pricing-list li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
-
-    .pricing-cta {
-      display: block;
-      text-align: center;
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: opacity .15s;
-    }
-
-    .pricing-cta-primary { background: var(--navy); color: #fff; }
-    .pricing-cta-primary:hover { opacity: .87; }
-    .pricing-cta-outline { border: 2px solid var(--navy); color: var(--navy); }
-    .pricing-cta-outline:hover { background: var(--bg-subtle); }
+    .shot { margin: 0; }
+    .shot a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); background: #fff; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.7rem; line-height: 1.55; }
+    .shot figcaption strong { color: var(--navy); }
+    .shots-note { margin-top: 1.75rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
 
     /* ─── FINALER CTA ─── */
     .final-cta {
@@ -499,19 +438,20 @@
     <span class="hero-eyebrow">StandLotse · Die digitale Schießkladde für Schützenvereine</span>
     <h1>Die digitale Standaufsicht,<br/>die im Verein bleibt.</h1>
     <p class="hero-sub">
-      Sehen Sie jederzeit, welcher Stand frei ist — ohne Papierliste, ohne Cloud, ohne Datenweitergabe.
-      Läuft auf eigener Hardware im Vereinsnetz.
+      Belegung, Schießkladde, Jugendschutz und Kasse am Stand in einer App — so einfach, dass auch wer nur
+      zweimal im Jahr Aufsicht macht, sicher durch den Abend kommt. Läuft auf eigener Hardware im Vereinsnetz.
     </p>
     <ul class="hero-bullets">
-      <li>Alle Ihre Daten bleiben im Vereinsnetzwerk — kein Zugriff von außen.</li>
-      <li>Freie und belegte Stände auf einen Blick, in Echtzeit.</li>
-      <li>Bedienbar auf jedem Tablet, Handy oder PC — ohne Schulung.</li>
+      <li>Die Bedienhilfe führt die Aufsicht Schritt für Schritt — mit Rückfrage bei Jugendlichen nach § 27 WaffG und Betreuer bei erlaubnispflichtigen Waffen.</li>
+      <li>Die Kladde führt sich selbst, den Bedürfnisnachweis je Mitglied gibt es auf Knopfdruck.</li>
+      <li>Freie und belegte Stände auf einen Blick, auf jedem Tablet, Handy oder PC.</li>
+      <li>Alle Daten bleiben im Vereinsnetzwerk — keine Cloud, kein Internet im Betrieb.</li>
     </ul>
     <div class="hero-actions">
       <a href="#demo" class="btn btn-primary btn-lg">Demo anfragen</a>
-      <a href="#preise" class="btn btn-outline btn-lg">Preise ansehen</a>
+      <a href="#einblick" class="btn btn-outline btn-lg">Bildschirmfotos ansehen</a>
     </div>
-    <p class="hero-note">Grundsoftware ohne Pflicht-Abo. Updates optional zubuchbar.</p>
+    <p class="hero-note">Eine echte Demo mit erfundenen Vereinsdaten zeige ich Ihnen gern auf Anfrage.</p>
   </div>
 </section>
 
@@ -521,16 +461,17 @@
 <section class="section section-alt" id="problem">
   <div class="container">
     <span class="section-label">Das kennen Sie</span>
-    <h2>Handschrift, kein Live-Überblick,<br/>Papier beim Behördenbesuch.</h2>
+    <h2>Handschrift, Regeln im Kopf,<br/>Termine von Hand zählen.</h2>
     <p class="lead">
-      Das Schussbuch ist gesetzlich vorgeschrieben — und wird in den meisten Vereinen
-      noch von Hand geführt. Das hat Nachteile, die sich vermeiden lassen.
+      Die Schießkladde ist der Nachweis der Schießaktivität: Der Schützenverband verlangt ihn, und Mitglieder brauchen
+      ihn für ihr waffenrechtliches Bedürfnis (§ 14 WaffG). In den meisten Vereinen wird sie noch von Hand geführt —
+      und die Aufsicht muss nebenbei viele Regeln im Kopf haben.
     </p>
     <div class="problem-grid">
       <div class="problem-card">
         <div class="problem-icon">✍️</div>
         <h3>Handschrift, Durchstreichungen, Tipp-Ex</h3>
-        <p>Das Schussbuch wird handschriftlich geführt — gesetzlich zulässig, aber schwer lesbar und im Nachhinein schwer zu prüfen. Eine digitale Lösung ist vollständig und manipulationssicher.</p>
+        <p>Die Kladde auf Papier ist zulässig, aber oft schwer lesbar, lückenhaft und im Nachhinein kaum zu prüfen. Digital ist jeder Eintrag vollständig, lesbar und gegen nachträgliches Ändern geschützt.</p>
       </div>
       <div class="problem-card">
         <div class="problem-icon">❓</div>
@@ -539,8 +480,18 @@
       </div>
       <div class="problem-card">
         <div class="problem-icon">📂</div>
-        <h3>Besuch der Waffenbehörde</h3>
-        <p>Bei einer Anfrage der Waffenbehörde oder Aufsichtsbehörde müssen Nachweise sofort vorliegen. Mit digitalem Schussbuch ist jeder Eintrag auf Knopfdruck abrufbar — vollständig und lesbar.</p>
+        <h3>Bedürfnisnachweis von Hand</h3>
+        <p>Braucht ein Mitglied den Nachweis für die Waffenbehörde, blättert der Vorstand durch Kladden und zählt Termine. Mit StandLotse gibt es das PDF je Mitglied auf Knopfdruck: Termine je Waffenkategorie in 12 und 24 Monaten.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🧒</div>
+        <h3>Jugendliche am Stand</h3>
+        <p>Ab welchem Alter mit welcher Waffe, wer braucht Obhut, wo fehlt die Einwilligung der Eltern? Das alles muss die Aufsicht im Kopf haben. StandLotse fragt beim Belegen genau das Richtige.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🙋</div>
+        <h3>Aufsicht nur ab und zu</h3>
+        <p>Wer selten Standaufsicht macht, ist unsicher: Was muss ich eintragen, was kassieren, was am Ende abschließen? Die Bedienhilfe führt durch jeden Ablauf und speichert erst nach einer Zusammenfassung.</p>
       </div>
       <div class="problem-card">
         <div class="problem-icon">🌐</div>
@@ -560,28 +511,28 @@
     <h2>Live sehen, was am Stand passiert.<br/>Ohne Aufwand, ohne Cloud.</h2>
     <p class="lead">
       StandLotse zeigt in Echtzeit, welche Stände frei, belegt oder gesperrt sind.
-      Jeder Eintrag ins Schussbuch passiert automatisch, vollständig und lesbar.
+      Jeder Eintrag in die Schießkladde passiert automatisch, vollständig und lesbar.
     </p>
     <div class="solution-steps">
       <div class="solution-step">
         <div class="step-number">1</div>
         <div>
           <h3>Schütze meldet sich an</h3>
-          <p>Name auswählen oder RFID-Karte ans Lesegerät halten. Fertig. Der Stand ist belegt, das Schussbuch führt sich selbst.</p>
+          <p>Name auswählen oder RFID-Karte ans Lesegerät halten. Fertig. Der Stand ist belegt, die Kladde führt sich selbst.</p>
         </div>
       </div>
       <div class="solution-step">
         <div class="step-number">2</div>
         <div>
           <h3>Standaufsicht hat den Überblick</h3>
-          <p>Auf dem Bildschirm sieht die Aufsicht alle Stände auf einen Blick: wer schießt, wie lange, auf welchem Stand. Wer selten Aufsicht macht, schaltet die Bedienhilfe ein: große Schaltflächen führen Schritt für Schritt durch „Ein Schütze möchte schießen“ (Mitglied oder Gast, Waffe und Kaliber, der nächste freie Stand wird automatisch gewählt), „Ein Schütze ist fertig“, Standwechsel, Leihgeräte und den Feierabend-Rundgang – gespeichert wird erst nach einer Zusammenfassung in ganzen Sätzen. Gesucht wird einfach nach dem Namen; wer eine Karte hat, legt sie auf. Wer sich vertippt hat, nimmt die Belegung direkt danach mit „Ich habe mich vertan“ zurück. Vor dem ersten Dienst lässt sich alles im deutlich gekennzeichneten Übungsmodus ohne Folgen ausprobieren, als Aufsicht mit dem eigenen Namen; dazu gibt es größere Schrift auf Knopfdruck und eine Kurzanleitung zum Ausdrucken für neben das Tablet. Wer schon über eine Stunde auf dem Stand steht, wird mit „noch da?“ hervorgehoben, damit niemand vergessen wird auszutragen.</p>
+          <p>Auf dem Bildschirm sieht die Aufsicht alle Stände auf einen Blick: wer schießt, wie lange, auf welchem Stand. Wer selten Aufsicht macht, schaltet die Bedienhilfe ein: große Schaltflächen führen Schritt für Schritt durch „Ein Schütze möchte schießen“ (Mitglied oder Gast, Waffe und Kaliber, der nächste freie Stand wird automatisch gewählt), „Ein Schütze ist fertig“, Standwechsel, Leihgeräte und den Feierabend-Rundgang – gespeichert wird erst nach einer Zusammenfassung in ganzen Sätzen. Bei Kindern und Jugendlichen fragt sie nach Alter und Obhut (§ 27 WaffG), bei erlaubnispflichtigen Waffen nach dem Betreuer, wenn das Mitglied nicht allein schießen darf, und am Ende steht, was noch zu kassieren ist. Gesucht wird einfach nach dem Namen; wer eine Karte hat, legt sie auf. Wer sich vertippt hat, nimmt die Belegung direkt danach mit „Ich habe mich vertan“ zurück. Vor dem ersten Dienst lässt sich alles im deutlich gekennzeichneten Übungsmodus ohne Folgen ausprobieren, als Aufsicht mit dem eigenen Namen; dazu gibt es größere Schrift auf Knopfdruck und eine Kurzanleitung zum Ausdrucken für neben das Tablet. Wer schon über eine Stunde auf dem Stand steht, wird mit „noch da?“ hervorgehoben, damit niemand vergessen wird auszutragen.</p>
         </div>
       </div>
       <div class="solution-step">
         <div class="step-number">3</div>
         <div>
-          <h3>Schussbuch führt sich selbst</h3>
-          <p>Jede Standbelegung wird automatisch dokumentiert — lesbar, vollständig, manipulationssicher. Der Nachweis der Schießaktivität für den Verband entsteht ohne Papierkram, ohne Nacharbeit – auf Wunsch als Bedürfnisnachweis je Mitglied zum Ausdrucken. Beim Beenden kann der Schütze sein Ergebnis melden – freiwillig, es steht dann wie früher auf Papier in der Kladde.</p>
+          <h3>Die Kladde führt sich selbst</h3>
+          <p>Jede Standbelegung wird automatisch dokumentiert — lesbar, vollständig und in der Datenbank gegen Ändern und Löschen geschützt. Der Nachweis der Schießaktivität für den Verband entsteht ohne Papierkram, ohne Nacharbeit – und für jedes Mitglied der Bedürfnisnachweis als PDF auf Knopfdruck. Beim Beenden kann der Schütze sein Ergebnis melden – freiwillig, es steht dann wie früher auf Papier in der Kladde.</p>
         </div>
       </div>
       <div class="solution-step">
@@ -596,16 +547,66 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
+     3a. EINBLICK – Bildschirmfotos aus der Demo
+════════════════════════════════════════════════════════════ -->
+<section class="section section-alt" id="einblick">
+  <div class="container">
+    <span class="section-label">Einblick</span>
+    <h2>So sieht StandLotse aus.</h2>
+    <p class="lead">
+      Bildschirmfotos aus einer Demo-Instanz mit erfundenen Schützen und zwei Jahren erfundenem Vereinsbetrieb.
+      Ein Klick auf ein Bild öffnet es groß.
+    </p>
+    <div class="shots-grid">
+      <figure class="shot">
+        <a href="bilder/dashboard-bedienhilfe.webp"><img src="bilder/dashboard-bedienhilfe.webp" alt="Dashboard mit eingeschalteter Bedienhilfe: Schaltflächen „Ein Schütze möchte schießen“, „Ein Schütze ist fertig“, Leihgeräte, Verkauf, Standwechsel und weitere" loading="lazy" width="1600" height="1112" /></a>
+        <figcaption><strong>Bedienhilfe.</strong> Große Schaltflächen für alles, was am Stand passiert – auch für Aufsichten, die nur selten Dienst haben.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/belegen-jugend.webp"><img src="bilder/belegen-jugend.webp" alt="Schritt „Alter und Aufsicht“: Hinweis, dass die Schützin 13 Jahre alt ist, und die Frage nach einer geeigneten Person für die Obhut" loading="lazy" width="1600" height="637" /></a>
+        <figcaption><strong>Jugendschutz beim Belegen.</strong> Ist der Schütze minderjährig, fragt die App nach der Obhut durch eine geeignete Person – zusätzlich zur Standaufsicht.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/belegen-zusammenfassung.webp"><img src="bilder/belegen-zusammenfassung.webp" alt="Schritt „Stimmt das so?“: noch zu kassieren 1,50 € Standgebühr, darunter Stand, Waffe und Aufsicht" loading="lazy" width="1600" height="1112" /></a>
+        <figcaption><strong>Erst prüfen, dann speichern.</strong> Am Ende steht alles in ganzen Sätzen da, inklusive dem, was noch zu kassieren ist.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/dashboard-staende.webp"><img src="bilder/dashboard-staende.webp" alt="Standübersicht mit belegten und freien Ständen der 10-m-Anlage" loading="lazy" width="1600" height="1112" /></a>
+        <figcaption><strong>Alle Stände im Blick.</strong> Wer schießt wo, seit wann, mit Pauschale oder bezahlter Standgebühr.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/kladde.webp"><img src="bilder/kladde.webp" alt="Schießkladde mit Schnellfiltern und laufenden Belegungen" loading="lazy" width="1600" height="1112" /></a>
+        <figcaption><strong>Schießkladde.</strong> Führt sich selbst. Laufende Belegungen stehen grau oben, Schnellfilter wie „Dieses Jahr“ oder „Mitglieder mit mind. x Einträgen“, Export als Excel und PDF.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/beduerfnisnachweis.webp"><img src="bilder/beduerfnisnachweis.webp" alt="Erste Seite des PDFs „Nachweis der Schießaktivität“ mit Zusammenfassung je Waffenkategorie und Terminliste" loading="lazy" width="1600" height="1176" /></a>
+        <figcaption><strong>Bedürfnisnachweis je Mitglied.</strong> PDF auf Knopfdruck: Termine je Waffenkategorie in 12 und 24 Monaten, Leihwaffen gekennzeichnet. Bewertet wird nichts – das macht die Behörde.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/kassenbuch.webp"><img src="bilder/kassenbuch.webp" alt="Kassenbuch mit Summen je Abend und je Position für das laufende Jahr" loading="lazy" width="1600" height="1112" /></a>
+        <figcaption><strong>Kassenbuch.</strong> Standgebühr und Munition bar am Stand, unveränderlich gebucht, mit Export für die Kassenführung.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a href="bilder/statistik.webp"><img src="bilder/statistik.webp" alt="Statistik mit Kennzahlen und Balkendiagramm „Schützen pro Trainingstag“" loading="lazy" width="1600" height="1112" /></a>
+        <figcaption><strong>Statistik.</strong> Schützen pro Trainingstag, Standauslastung und Stoßzeiten.</figcaption>
+      </figure>
+    </div>
+    <p class="shots-note">Lieber selbst ausprobieren? Eine echte Demo im Browser gibt es auf Anfrage.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
      4. DIFFERENZIERUNG
 ════════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="vergleich">
+<section class="section" id="vergleich">
   <div class="container">
     <span class="section-label">Der Unterschied</span>
     <h2>Es gibt andere Lösungen.<br/>Was macht StandLotse anders?</h2>
     <p class="lead">
-      Dedizierte Software für Schützenvereine existiert — etwa Rangetime oder StandFrei.
-      Die meisten sind Cloud-basiert und bündeln vieles: Mitgliederverwaltung, Turnierverwaltung, Chat, Buchungen.
-      StandLotse macht genau eine Sache: Live-Standbelegung und Schussbuch — lokal, ohne Abo-Zwang.
+      Es gibt andere Software für Schützenvereine. Die meisten Lösungen laufen in der Cloud und bündeln vieles:
+      Mitgliederverwaltung, Turnierverwaltung, Chat, Buchungen.
+      StandLotse konzentriert sich auf den Abend am Stand — Belegung, Kladde, Aufsicht, Jugendschutz und Kasse —
+      und läuft lokal im Verein.
     </p>
     <div class="compare-scroll">
     <table class="compare-table">
@@ -639,8 +640,8 @@
         </tr>
         <tr>
           <td>Kosten</td>
-          <td class="col-other-val">Monatliches Pflichtabo</td>
-          <td class="col-sk-val">Kein Pflichtabo — Updates optional zubuchbar</td>
+          <td class="col-other-val">Meist monatliches Abo</td>
+          <td class="col-sk-val">Kein Pflichtabo</td>
         </tr>
         <tr>
           <td>Einrichtung</td>
@@ -650,7 +651,7 @@
         <tr>
           <td>Fokus</td>
           <td class="col-other-val">Full-Suite: Mitglieder, Turniere, Chat, Buchungen</td>
-          <td class="col-sk-val">Nur das Wesentliche: Echtzeit-Standbelegung + Schussbuch</td>
+          <td class="col-sk-val">Der Standbetrieb: Belegung, Kladde, Aufsicht, Jugendschutz, Kasse</td>
         </tr>
       </tbody>
     </table>
@@ -661,11 +662,19 @@
 <!-- ═══════════════════════════════════════════════════════════
      5. FUNKTIONEN
 ════════════════════════════════════════════════════════════ -->
-<section class="section" id="produkt">
+<section class="section section-alt" id="produkt">
   <div class="container-narrow">
     <span class="section-label">Funktionen</span>
     <h2>Was alles dazugehört.</h2>
     <div class="box-extras">
+      <div class="box-extra">
+        <div class="box-extra-title">Bedürfnisnachweis auf Knopfdruck</div>
+        <p>Für jedes Mitglied ein PDF „Nachweis der Schießaktivität“ zu einem Stichtag: je Waffenkategorie die Termine der letzten 12 und 24 Monate, Monate und Quartale mit Termin und die Liste aller Termine. Termine nur mit Leihwaffe sind gekennzeichnet. Der Nachweis nennt Zahlen und bewertet nichts – das Urteil trifft die Behörde.</p>
+      </div>
+      <div class="box-extra">
+        <div class="box-extra-title">Schießkladde auswerten</div>
+        <p>Schnellfilter „Dieses Jahr“, „Letztes Jahr“ und „Nur erlaubnispflichtige Waffen“, dazu „Mitglieder mit mind. x Einträgen“. Mit „Jeder Schütze einmal“ steht jeder Schütze nur einmal in der Liste, mit Zahl der Schießtage, erstem und letztem Tag – so ist die Frage nach den aktiven Schützen schnell beantwortet. Excel, PDF und der Auszug per E-Mail übernehmen den Filter. Laufende Belegungen stehen grau oben in der Kladde, damit die Aufsicht sieht, was nach dem Beenden eingetragen wird.</p>
+      </div>
       <div class="box-extra">
         <div class="box-extra-title">Tablet als Anzeige</div>
         <p>Jedes Tablet oder PC im WLAN zeigt die Standübersicht — ohne App-Installation. PC im Büro und Tablet am Stand arbeiten gleichzeitig: Was am einen Gerät belegt wird, sieht das andere nach spätestens 10 Sekunden, und wer denselben Stand im selben Moment belegt, bekommt eine verständliche Meldung.</p>
@@ -684,7 +693,7 @@
       </div>
       <div class="box-extra">
         <div class="box-extra-title">Rollenverwaltung</div>
-        <p>Vorstand, Standaufsicht, Betrachter — jede Rolle sieht und darf nur, was sie soll. Der Vorstand vergibt die Rechte selbst, ohne IT-Kenntnisse, und bestellt, wer Standaufsicht machen darf.</p>
+        <p>Vorstand, Standaufsicht, Betrachter — jede Rolle sieht und darf nur, was sie soll. Der Vorstand vergibt die Rechte selbst, ohne IT-Kenntnisse, und bestellt, wer Standaufsicht machen darf. Defekt und Wartung meldet die Aufsicht selbst; einen Stand außer Betrieb nehmen dürfen nur Vorstand und Admin.</p>
       </div>
       <div class="box-extra">
         <div class="box-extra-title">Statistiken &amp; Export</div>
@@ -716,7 +725,7 @@
       </div>
       <div class="box-extra">
         <div class="box-extra-title">Demo zum Ausprobieren</div>
-        <p>Eine eigene Demo-Instanz mit zwei Jahren erfundenem Vereinsbetrieb samt Kasse – direkt bei der Installation wählbar, zum Zeigen im Vorstand und zum Üben, getrennt von der echten Kladde.</p>
+        <p>Eine eigene Demo-Instanz mit zwei Jahren erfundenem Vereinsbetrieb samt Kasse – direkt bei der Installation wählbar, zum Zeigen im Vorstand und zum Üben, getrennt von der echten Kladde. Eine laufende Demo zum Ausprobieren im Browser gibt es auf Anfrage.</p>
       </div>
       <div class="box-extra">
         <div class="box-extra-title">Mitgliederliste übernehmen</div>
@@ -745,7 +754,7 @@
 <!-- ═══════════════════════════════════════════════════════════
      6. VERTRAUEN
 ════════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="vertrauen">
+<section class="section" id="vertrauen">
   <div class="container">
     <span class="section-label">Sicherheit &amp; Verlässlichkeit</span>
     <h2>Ihre Daten gehören Ihnen.<br/>Und nur Ihnen.</h2>
@@ -767,7 +776,7 @@
       <div class="trust-card">
         <div class="trust-icon">📜</div>
         <h3>Schießkladde mit klarer Frist</h3>
-        <p>Die Kladde wird automatisch geführt, ist lesbar und manipulationssicher. Ein Tippfehler wird berichtigt, nicht überschrieben: Der alte Wert bleibt mit Person, Zeitpunkt und Grund im Verlauf sichtbar. Einträge bleiben 24 Monate vollständig erhalten (Nachweis der Schießaktivität), dazu ein einstellbarer Puffer von bis zu 6 Monaten; danach entfernt die App die Namen automatisch.</p>
+        <p>Die Kladde wird automatisch geführt, ist lesbar und in der Datenbank gegen Ändern und Löschen geschützt. Ein Tippfehler wird berichtigt, nicht überschrieben: Der alte Wert bleibt mit Person, Zeitpunkt und Grund im Verlauf sichtbar. Einträge bleiben 24 Monate vollständig erhalten (Nachweis der Schießaktivität), dazu ein einstellbarer Puffer von bis zu 6 Monaten; danach entfernt die App die Namen automatisch.</p>
       </div>
       <div class="trust-card">
         <div class="trust-icon">🕐</div>
@@ -789,83 +798,21 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     7. PREISE
-════════════════════════════════════════════════════════════ -->
-<section class="section" id="preise">
-  <div class="container">
-    <span class="section-label">Preise</span>
-    <h2>Transparent. Ohne Pflicht-Abo.</h2>
-    <p class="lead">
-      Keine versteckten Kosten. Die Software läuft auch ohne Update-Paket — Sie entscheiden, was Sie brauchen.
-    </p>
-    <div class="pricing-grid">
-
-      <div class="pricing-card">
-        <h3>Software</h3>
-        <p class="pricing-desc">Für Vereine, die eigene Hardware haben oder selbst einrichten können.</p>
-        <div class="pricing-price">299 <span>€ einmalig</span></div>
-        <p class="pricing-note">zzgl. MwSt. · Einmalzahlung · keine Folgekosten</p>
-        <ul class="pricing-list">
-          <li>Vollständige Software-Lizenz</li>
-          <li>Schussbuch automatisch geführt</li>
-          <li>Unbegrenzte Schützen &amp; Stände</li>
-          <li>Updates im ersten Jahr inklusive</li>
-          <li>Einrichtungsanleitung</li>
-        </ul>
-        <a href="#demo" class="pricing-cta pricing-cta-outline">Demo anfragen</a>
-      </div>
-
-      <div class="pricing-card">
-        <h3>Supportstunden</h3>
-        <p class="pricing-desc">Hilfe bei Einrichtung, Updates, Backup oder Fragen aus dem Vereinsalltag – per Telefon oder Fernwartung.</p>
-        <div class="pricing-price">auf Anfrage</div>
-        <p class="pricing-note">zzgl. MwSt. · nach Aufwand · ohne Vertragsbindung</p>
-        <ul class="pricing-list">
-          <li>Einrichtung auf eigener Hardware</li>
-          <li>Backup außer Haus und E-Mail einrichten</li>
-          <li>Hilfe bei Updates</li>
-          <li>Einweisung von Vorstand und Aufsichten</li>
-        </ul>
-        <a href="#demo" class="pricing-cta pricing-cta-outline">Anfragen</a>
-      </div>
-
-      <div class="pricing-card">
-        <h3>Update-Pflege</h3>
-        <p class="pricing-desc">Für Vereine, die langfristig auf dem neuesten Stand bleiben möchten.</p>
-        <div class="pricing-price">79 <span>€ / Jahr</span></div>
-        <p class="pricing-note">zzgl. MwSt. · jährlich kündbar</p>
-        <ul class="pricing-list">
-          <li>Alle Software-Updates</li>
-          <li>Neue Funktionen inklusive</li>
-          <li>Sicherheitsupdates</li>
-          <li>E-Mail-Support</li>
-        </ul>
-        <a href="#demo" class="pricing-cta pricing-cta-outline">Mehr erfahren</a>
-      </div>
-
-    </div>
-    <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted); text-align:center;">
-      Alle Preise sind Richtwerte. Sprechen Sie uns an — wir finden gemeinsam die passende Lösung für Ihren Verein.
-    </p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
      8. FINALER CTA
 ════════════════════════════════════════════════════════════ -->
 <section class="final-cta" id="demo">
   <div class="container-narrow">
-    <h2>Bereit, den Papierkram hinter sich zu lassen?</h2>
+    <h2>Interesse? Melden Sie sich gern bei mir.</h2>
     <p class="lead">
-      Wir zeigen Ihnen in 30 Minuten, wie StandLotse in Ihrem Verein funktioniert.
-      Unverbindlich, ohne Zeitdruck.
+      Ich zeige Ihnen StandLotse in einer echten Demo mit erfundenen Vereinsdaten – online oder bei Ihnen im Verein.
+      Was Ihr Verein braucht und was Einrichtung und Betreuung kosten, besprechen wir persönlich.
     </p>
     <div class="final-actions">
-      <a href="mailto:martin.lang@hassia-fuerth.de" class="btn btn-primary btn-lg">Demo anfragen</a>
-      <a href="mailto:martin.lang@hassia-fuerth.de" class="btn btn-outline btn-lg">Frage stellen</a>
+      <a href="mailto:martin.lang@hassia-fuerth.de?subject=StandLotse%20%E2%80%93%20Demo%20anfragen" class="btn btn-primary btn-lg">Demo anfragen</a>
+      <a href="mailto:martin.lang@hassia-fuerth.de?subject=StandLotse%20%E2%80%93%20Frage" class="btn btn-outline btn-lg">Frage stellen</a>
     </div>
     <p style="margin-top:1.5rem; font-size:0.9rem; color:rgba(255,255,255,.6);">
-      Antwort innerhalb von 1–2 Werktagen. Kein Verkaufsgespräch, wenn Sie keins wollen.
+      Antwort meist innerhalb von 1–2 Werktagen. Kein Verkaufsgespräch, wenn Sie keins wollen.
     </p>
   </div>
 </section>
