@@ -15,9 +15,9 @@
     @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 200 800; font-display: swap;
       src: url('fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); }
 
-    /* Farben der Luftgewehrscheibe (Weiß, Spiegel-Schwarz, Ringgrau) und die Statusfarben der App
+    /* Weiß und Schwarz wie Scheibe und Standnummern, dazu die Statusfarben der App
        (frei = Grün als einziger Akzent). Das eine auffällige Element ist die
-       Scheibe im Aufmacher; alles andere bleibt ruhig. */
+       Draufsicht auf die Stände im Aufmacher; alles andere bleibt ruhig. */
     :root {
       --weiss: #ffffff;
       --spiegel: #000000;
@@ -72,15 +72,24 @@
     .aufmacher h1 { margin-bottom: 26px; }
     .aufmacher .einleitung { font-size: 22px; max-width: 30em; margin-bottom: 32px; }
     .aufmacher .knopf { margin-right: 18px; }
-    .scheibe-karton { background: var(--weiss); border: 1px solid var(--linie); padding: 5%; aspect-ratio: 1; margin-bottom: 18px; }
-    .scheibe-bild { width: 100%; height: 100%; display: block; font-family: inherit; font-weight: 700; }
-    .treffer { cursor: pointer; outline: none; }
-    .treffer circle:first-child { fill: var(--weiss); stroke: var(--spiegel); stroke-width: 2; }
-    .treffer .ring { fill: none; stroke: transparent; stroke-width: 4; }
-    .treffer:hover circle:first-child { fill: #dff3e7; }
-    .treffer[aria-pressed="true"] circle:first-child { fill: var(--frei); stroke: var(--weiss); }
-    .treffer[aria-pressed="true"] .ring, .treffer:focus-visible .ring { stroke: var(--frei); }
-    .eintrag { border-top: 3px solid var(--spiegel); padding-top: 12px; }
+    /* Draufsicht auf den 10-m-Stand: oben der Kugelfang, unten die Standboxen mit Nummer */
+    .anlage { border: 1px solid var(--linie); margin-bottom: 18px; }
+    .anlage-kopf { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 16px; font-weight: 700; flex-wrap: wrap; }
+    .kugelfang { height: 18px; background: repeating-linear-gradient(90deg, #4a4f4c 0 6px, #3d4240 6px 12px); }
+    .bahnen { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); height: 340px; }
+    .bahn { font: inherit; border: 0; border-left: 1px solid var(--linie); background: var(--weiss); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; color: inherit; position: relative; }
+    .bahn:first-child { border-left: 0; }
+    .bahn .box { display: flex; align-items: center; justify-content: center; height: 64px; border-top: 2px solid var(--spiegel); font-weight: 800; font-size: 22px; }
+    .bahn.belegt { background: #f4f5f4; }
+    .bahn.belegt .box { background: var(--spiegel); color: var(--weiss); }
+    .bahn.belegt::before { content: ""; position: absolute; left: 50%; bottom: 84px; width: 46%; max-width: 26px; aspect-ratio: 1; border-radius: 50%; background: var(--spiegel); transform: translateX(-50%); }
+    .bahn.frei .box { box-shadow: inset 0 -6px 0 var(--frei); }
+    .bahn.defekt { background: repeating-linear-gradient(135deg, #fff 0 8px, #eceeed 8px 16px); }
+    .bahn.defekt .box { color: var(--ring); text-decoration: line-through; }
+    .bahn:hover { background-color: #e7f4ec; }
+    .bahn[aria-pressed="true"] { outline: 3px solid var(--frei); outline-offset: -3px; z-index: 1; }
+    .bahn:focus-visible { outline: 3px solid var(--frei); outline-offset: -3px; }
+    .eintrag { border-top: 3px solid var(--spiegel); padding-top: 12px; min-height: 8.6em; }
     .eintrag-kopf { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; color: var(--ring); margin-bottom: 4px; }
     .eintrag-name { font-size: 24px; font-weight: 800; line-height: 1.2; }
     .eintrag dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin-top: 8px; font-size: 17px; }
@@ -154,7 +163,7 @@
     @media (max-width: 1000px) {
       .kopf nav a:not(.knopf) { display: none; }
       .aufmacher .rahmen, .nachweis, .verein, .kontakt .rahmen { grid-template-columns: 1fr; gap: 48px; }
-      .scheibe { max-width: 560px; }
+      .scheibe { max-width: 620px; }
       .abend > li { grid-template-columns: 96px minmax(0, 1fr); }
       .abend .bild { grid-column: 2; margin-top: 24px; }
       .werkzeuge > li { grid-template-columns: 1fr; gap: 20px; }
@@ -175,6 +184,9 @@
       .funktionen { grid-template-columns: 1fr; }
       .spalte + .spalte details:first-child { border-top: 0; }
       .kopf .knopf { font-size: 15px; padding: 8px 14px; }
+      .bahnen { height: 260px; }
+      .bahn .box { height: 52px; font-size: 18px; }
+      .bahn.belegt::before { bottom: 70px; }
     }
   </style>
 </head>
@@ -212,73 +224,32 @@
     </div>
 
     <div class="scheibe">
-      <div class="scheibe-karton">
-<svg class="scheibe-bild" viewBox="0 0 400 400" role="group" aria-label="Luftgewehrscheibe mit den Einträgen des Abends als Treffer">
-<rect width="400" height="400" fill="#fff"/>
-<circle cx="200" cy="200" r="122.0" fill="#000"/>
-<circle cx="200" cy="200" r="182.0" fill="none" stroke="#000" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="162.0" fill="none" stroke="#000" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="142.0" fill="none" stroke="#000" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="122.0" fill="none" stroke="#000" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="102.0" fill="none" stroke="#fff" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="82.0" fill="none" stroke="#fff" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="62.0" fill="none" stroke="#fff" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="42.0" fill="none" stroke="#fff" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="22.0" fill="none" stroke="#fff" stroke-width="1.4"/>
-<circle cx="200" cy="200" r="2" fill="#fff"/>
-<text x="28.0" y="205.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">1</text>
-<text x="372.0" y="205.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">1</text>
-<text x="200.0" y="33.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">1</text>
-<text x="200.0" y="377.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">1</text>
-<text x="48.0" y="205.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">2</text>
-<text x="352.0" y="205.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">2</text>
-<text x="200.0" y="53.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">2</text>
-<text x="200.0" y="357.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">2</text>
-<text x="68.0" y="205.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">3</text>
-<text x="332.0" y="205.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">3</text>
-<text x="200.0" y="73.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">3</text>
-<text x="200.0" y="337.0" fill="#000" font-size="14" text-anchor="middle" aria-hidden="true">3</text>
-<text x="88.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">4</text>
-<text x="312.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">4</text>
-<text x="200.0" y="93.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">4</text>
-<text x="200.0" y="317.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">4</text>
-<text x="108.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">5</text>
-<text x="292.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">5</text>
-<text x="200.0" y="113.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">5</text>
-<text x="200.0" y="297.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">5</text>
-<text x="128.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">6</text>
-<text x="272.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">6</text>
-<text x="200.0" y="133.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">6</text>
-<text x="200.0" y="277.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">6</text>
-<text x="148.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">7</text>
-<text x="252.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">7</text>
-<text x="200.0" y="153.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">7</text>
-<text x="200.0" y="257.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">7</text>
-<text x="168.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">8</text>
-<text x="232.0" y="205.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">8</text>
-<text x="200.0" y="173.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">8</text>
-<text x="200.0" y="237.0" fill="#fff" font-size="14" text-anchor="middle" aria-hidden="true">8</text>
-<g class="treffer" data-i="0" tabindex="0" role="button" aria-controls="eintrag" aria-pressed="true" aria-label="Treffer 1"><circle cx="218.4" cy="179.2" r="18.0"/><circle class="ring" cx="218.4" cy="179.2" r="24.0"/></g>
-<g class="treffer" data-i="1" tabindex="0" role="button" aria-controls="eintrag" aria-pressed="false" aria-label="Treffer 2"><circle cx="163.2" cy="230.4" r="18.0"/><circle class="ring" cx="163.2" cy="230.4" r="24.0"/></g>
-<g class="treffer" data-i="2" tabindex="0" role="button" aria-controls="eintrag" aria-pressed="false" aria-label="Treffer 3"><circle cx="251.2" cy="156.8" r="18.0"/><circle class="ring" cx="251.2" cy="156.8" r="24.0"/></g>
-<g class="treffer" data-i="3" tabindex="0" role="button" aria-controls="eintrag" aria-pressed="false" aria-label="Treffer 4"><circle cx="129.6" cy="139.2" r="18.0"/><circle class="ring" cx="129.6" cy="139.2" r="24.0"/></g>
-<g class="treffer" data-i="4" tabindex="0" role="button" aria-controls="eintrag" aria-pressed="false" aria-label="Treffer 5"><circle cx="232.0" cy="264.0" r="18.0"/><circle class="ring" cx="232.0" cy="264.0" r="24.0"/></g>
-<g class="treffer" data-i="5" tabindex="0" role="button" aria-controls="eintrag" aria-pressed="false" aria-label="Treffer 6"><circle cx="283.2" cy="246.4" r="18.0"/><circle class="ring" cx="283.2" cy="246.4" r="24.0"/></g>
-</svg>
-
-
-      </div>
+      <div class="anlage">
+          <div class="anlage-kopf"><span>10-m-Stand, 20:15 Uhr</span><span>6 von 9 belegt, 1 defekt</span></div>
+          <div class="kugelfang" aria-hidden="true"></div>
+          <div class="bahnen" role="group" aria-label="Stände des 10-m-Stands">
+            <button type="button" class="bahn belegt" data-i="0" aria-pressed="false" aria-label="Stand 1: Linde, Jonas"><span class="box">1</span></button>
+            <button type="button" class="bahn belegt" data-i="1" aria-pressed="false" aria-label="Stand 2: Kiefer, Holger"><span class="box">2</span></button>
+            <button type="button" class="bahn belegt" data-i="2" aria-pressed="false" aria-label="Stand 3: Weide, Monika"><span class="box">3</span></button>
+            <button type="button" class="bahn belegt" data-i="3" aria-pressed="true" aria-label="Stand 4: Reiher, Yvonne"><span class="box">4</span></button>
+            <button type="button" class="bahn belegt" data-i="4" aria-pressed="false" aria-label="Stand 5: Ulme, Dieter (Gast)"><span class="box">5</span></button>
+            <button type="button" class="bahn frei" data-i="5" aria-pressed="false" aria-label="Stand 6: frei"><span class="box">6</span></button>
+            <button type="button" class="bahn belegt" data-i="6" aria-pressed="false" aria-label="Stand 7: Pappel, Karin"><span class="box">7</span></button>
+            <button type="button" class="bahn frei" data-i="7" aria-pressed="false" aria-label="Stand 8: frei"><span class="box">8</span></button>
+            <button type="button" class="bahn defekt" data-i="8" aria-pressed="false" aria-label="Stand 9: als defekt gemeldet"><span class="box">9</span></button>
+            <button type="button" class="bahn frei" data-i="9" aria-pressed="false" aria-label="Stand 10: frei"><span class="box">10</span></button>
+          </div>
+        </div>
       <div class="eintrag" id="eintrag" aria-live="polite">
-        <div class="eintrag-kopf"><span>Eintrag in der Schießkladde</span><span id="e-nr">1 von 6</span></div>
-        <p class="eintrag-name" id="e-name">Linde, Jonas</p>
-        <dl>
-          <dt>Zeit</dt><dd id="e-zeit">19:10 bis 20:12 Uhr</dd>
-          <dt>Stand</dt><dd id="e-stand">10 m, Stand 1</dd>
+        <div class="eintrag-kopf"><span id="e-titel">Stand 4, belegt</span></div>
+        <p class="eintrag-name" id="e-name">Reiher, Yvonne</p>
+        <dl id="e-daten">
+          <dt>Zeit</dt><dd id="e-zeit">seit 19:20 Uhr</dd>
           <dt>Waffe</dt><dd id="e-waffe">Luftgewehr, 4,5 mm</dd>
-          <dt>Vermerk</dt><dd id="e-vermerk">Standpauschale</dd>
+          <dt>Vermerk</dt><dd id="e-vermerk">13 Jahre, Obhut bestätigt</dd>
         </dl>
       </div>
-      <p class="hinweis leise">Jeder Treffer ist ein Schütze dieses Abends. Tippen Sie einen an. Alle Namen sind erfunden.</p>
+      <p class="hinweis leise">Tippen Sie einen Stand an. Beim Beenden wird daraus der Eintrag in der Schießkladde. Alle Namen sind erfunden.</p>
     </div>
   </div>
 </section>
@@ -583,36 +554,26 @@
 </footer>
 
 <script>
-  // Treffer auf der Scheibe: zeigt den Kladde-Eintrag dazu. Ohne JavaScript bleibt der erste Eintrag stehen.
+  // Stände der Draufsicht: zeigt, wer dort schießt. Ohne JavaScript bleibt Stand 4 stehen.
   (function () {
-    var eintraege = [
-      ['Linde, Jonas', '19:10 bis 20:12 Uhr', '10 m, Stand 1', 'Luftgewehr, 4,5 mm', 'Standpauschale'],
-      ['Reiher, Yvonne', '19:20 bis 20:05 Uhr', '10 m, Stand 4', 'Luftgewehr, 4,5 mm', '13 Jahre, Obhut bestätigt'],
-      ['Ulme, Dieter (Gast)', '19:31 bis 20:40 Uhr', '10 m, Stand 5', 'Luftgewehr, 4,5 mm', '4,50 € bar bezahlt'],
-      ['Specht, Uwe', 'seit 19:40 Uhr, läuft', '50 m, Stand 2', 'Kleinkaliber, .22 lr', 'mit Betreuer', true],
-      ['Weide, Monika', '18:55 bis 20:30 Uhr', '10 m, Stand 3', 'Luftgewehr, 4,5 mm', 'Ergebnis 571 Ringe'],
-      ['Amsel, Norbert', '20:02 bis 20:48 Uhr', '25 m, Stand 1', 'Kurzwaffe, 9 mm Luger', 'Standgebühr bezahlt']
-    ];
-    var treffer = document.querySelectorAll('.treffer');
+    var staende = [["b", "Linde, Jonas", "seit 19:10 Uhr", "Luftgewehr, 4,5 mm", "Standpauschale"], ["b", "Kiefer, Holger", "seit 19:05 Uhr", "Luftpistole, 4,5 mm", "Standpauschale"], ["b", "Weide, Monika", "seit 18:55 Uhr", "Luftgewehr, 4,5 mm", "Standgebühr bezahlt"], ["b", "Reiher, Yvonne", "seit 19:20 Uhr", "Luftgewehr, 4,5 mm", "13 Jahre, Obhut bestätigt"], ["b", "Ulme, Dieter (Gast)", "seit 19:31 Uhr", "Luftgewehr, 4,5 mm", "4,50 € bar bezahlt"], ["f"], ["b", "Pappel, Karin", "seit 19:50 Uhr", "Luftpistole, 4,5 mm", "Standpauschale"], ["f"], ["d"], ["f"]];
+    var bahnen = document.querySelectorAll('.bahn');
+    function setze(id, text) { document.getElementById(id).textContent = text; }
     function zeige(i) {
-      var e = eintraege[i];
-      document.getElementById('e-nr').textContent = (i + 1) + ' von ' + eintraege.length;
-      document.getElementById('e-name').textContent = e[0];
-      var zeit = document.getElementById('e-zeit');
-      zeit.textContent = e[1];
-      zeit.className = e[5] ? 'laeuft' : '';
-      document.getElementById('e-stand').textContent = e[2];
-      document.getElementById('e-waffe').textContent = e[3];
-      document.getElementById('e-vermerk').textContent = e[4];
-      treffer.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      var st = staende[i], nr = i + 1;
+      var daten = document.getElementById('e-daten');
+      if (st[0] === 'b') {
+        setze('e-titel', 'Stand ' + nr + ', belegt');
+        setze('e-name', st[1]); setze('e-zeit', st[2]); setze('e-waffe', st[3]); setze('e-vermerk', st[4]);
+        daten.hidden = false;
+      } else {
+        setze('e-titel', 'Stand ' + nr);
+        setze('e-name', st[0] === 'f' ? 'Frei. Die Bedienhilfe schlägt immer den nächsten freien Stand vor.' : 'Als defekt gemeldet. Bis zur Reparatur zählt er nicht mit.');
+        daten.hidden = true;
+      }
+      bahnen.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     }
-    treffer.forEach(function (t, i) {
-      t.setAttribute('aria-label', 'Treffer: ' + eintraege[i][0]);
-      t.addEventListener('click', function () { zeige(i); });
-      t.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); zeige(i); }
-      });
-    });
+    bahnen.forEach(function (b, i) { b.addEventListener('click', function () { zeige(i); }); });
   })();
 </script>
 </body>
