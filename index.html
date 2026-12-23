@@ -4,827 +4,834 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StandLotse – die digitale Schießkladde für Schützenvereine</title>
-  <meta name="description" content="StandLotse – die digitale Schießkladde für Schützenvereine, mit Standbelegung und Leihgeräten. Läuft komplett im Vereinsnetzwerk. Keine Datenweitergabe, Backups nur verschlüsselt. Einfach zu bedienen." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231e293b%22/%3E%3Cg transform=%22translate(9.6 9.6) scale(0.7)%22%3E%3Cg transform=%22translate(5 0) skewX(-12)%22%3E%3Cpath d=%22M6 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H37%22 stroke=%22%23f8fafc%22 stroke-width=%2213%22/%3E%3Cpath d=%22M16 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H33%22 stroke=%22%23facc15%22 stroke-width=%222.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Ccircle cx=%2251%22 cy=%2212%22 r=%229.5%22 stroke=%22%23f8fafc%22 stroke-width=%223.8%22/%3E%3Ccircle cx=%2251%22 cy=%2212%22 r=%223.6%22 fill=%22%23facc15%22/%3E%3C/g%3E%3C/svg%3E" />
-  <!-- Schrift Inter selbst gehostet (fonts/, SIL Open Font License): keine Verbindung zu Google beim Aufruf -->
-  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="description" content="StandLotse führt die Standaufsicht durch den Abend und schreibt dabei die Schießkladde: Belegen, Jugendschutz nach § 27 WaffG, Kasse, Bedürfnisnachweis auf Knopfdruck. Läuft auf einem kleinen PC im Schützenhaus, ohne Cloud." />
+  <meta name="theme-color" content="#16202e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 fill=%22none%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%2316202e%22/%3E%3Cg transform=%22translate(9.6 9.6) scale(0.7)%22%3E%3Cg transform=%22translate(5 0) skewX(-12)%22%3E%3Cpath d=%22M6 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H37%22 stroke=%22%23f3efe6%22 stroke-width=%2213%22/%3E%3Cpath d=%22M16 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H33%22 stroke=%22%23facc15%22 stroke-width=%222.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Ccircle cx=%2251%22 cy=%2212%22 r=%229.5%22 stroke=%22%23f3efe6%22 stroke-width=%223.8%22/%3E%3Ccircle cx=%2251%22 cy=%2212%22 r=%223.6%22 fill=%22%23facc15%22/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Alle Schriften selbst gehostet (fonts/, SIL Open Font License): keine Verbindung zu Google oder anderen Dritten -->
+  <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <style>
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap;
-      src: url('fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap;
-      src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Source Serif 4'; font-weight: 200 900; font-style: normal; font-display: swap; src: url('fonts/source-serif-4-latin-wght-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Source Serif 4'; font-weight: 200 900; font-style: italic; font-display: swap; src: url('fonts/source-serif-4-latin-wght-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+    @font-face { font-family: 'Reenie Beanie'; font-weight: 400; font-display: swap; src: url('fonts/reenie-beanie-latin-400-normal.woff2') format('woff2'); }
   </style>
   <style>
+    /* ─────────────────────────────────────────────────────────────
+       Gestaltung: Papier der Kladde, Tinte, Signalgelb der Standnummern.
+       Überschriften wie Beschilderung am Stand (Barlow Condensed),
+       Fließtext als Serifenschrift, Kladde-Einträge in Schreibmaschine (Plex Mono),
+       Randnotizen von Hand (Reenie Beanie).
+    ───────────────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:        #1a2744;
-      --navy-light:  #253360;
-      --blue:        #2563b0;
-      --blue-light:  #eff6ff;
-      --green:       #1a7a4a;
-      --green-light: #ecfdf5;
-      --text:        #1a1a1a;
-      --text-muted:  #555e6a;
-      --border:      #dde3ec;
-      --bg:          #ffffff;
-      --bg-subtle:   #f7f9fc;
-      --radius:      12px;
-      --shadow:      0 1px 4px rgba(0,0,0,.09);
-      --shadow-md:   0 4px 16px rgba(0,0,0,.10);
+      --papier:   #f3efe6;
+      --papier-2: #e8e1d2;
+      --linie:    #d3c9b5;
+      --tinte:    #16202e;
+      --tinte-2:  #243142;
+      --grau:     #5a6170;
+      --gelb:     #facc15;
+      --rot:      #b3261e;
+      --gruen:    #2e7d4f;
+      --schild:   'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --text:     'Source Serif 4', Georgia, serif;
+      --mono:     'IBM Plex Mono', ui-monospace, Menlo, monospace;
+      --hand:     'Reenie Beanie', 'Comic Sans MS', cursive;
+      --breite:   1180px;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.65;
-      font-size: 17px;
+      font-family: var(--text);
+      font-size: 19px;
+      line-height: 1.6;
+      color: var(--tinte);
+      background: var(--papier);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    /* ─── NAV ─── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255,255,255,.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gelb); outline-offset: 3px; }
 
-    .nav-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .rahmen { max-width: var(--breite); margin: 0 auto; padding: 0 28px; }
 
-    .nav-logo {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--navy);
+    .sprung { position: absolute; left: -999px; top: 8px; background: var(--gelb); color: var(--tinte); padding: 8px 14px; z-index: 200; font-family: var(--schild); font-weight: 700; }
+    .sprung:focus { left: 8px; }
+
+    /* ─── Kopfzeile ─── */
+    .kopf {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--tinte);
+      color: var(--papier);
+      border-bottom: 4px solid var(--gelb);
+    }
+    .kopf .rahmen { display: flex; align-items: center; gap: 28px; height: 60px; }
+    .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--schild); font-weight: 700; font-size: 25px; letter-spacing: .01em; }
+    .marke svg { width: 30px; height: 30px; }
+    .kopf nav { margin-left: auto; display: flex; gap: 26px; align-items: center; }
+    .kopf nav a.knopf { opacity: 1; text-decoration: none; }
+    .kopf nav a { font-family: var(--schild); font-weight: 600; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; opacity: .8; }
+    .kopf nav a:hover { opacity: 1; text-decoration: underline; text-decoration-color: var(--gelb); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .kopf .knopf { margin-left: 4px; }
+
+    .knopf {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--schild); font-weight: 700; font-size: 20px; letter-spacing: .05em; text-transform: uppercase;
       text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      background: var(--gelb); color: var(--tinte);
+      padding: 10px 20px 9px;
+      border: 2px solid var(--gelb);
+      transition: transform .12s ease, background .12s ease;
     }
+    .knopf:hover { transform: translateY(-2px); }
+    .knopf:active { transform: none; }
+    .knopf.klein { font-size: 17px; padding: 6px 14px 5px; }
+    .knopf.hohl { background: transparent; color: inherit; border-color: currentColor; }
+    .knopf .pfeil { font-family: var(--text); font-weight: 400; }
 
-    .nav-logo-icon {
-      width: 32px;
-      height: 32px;
-      background: var(--navy);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      flex-shrink: 0;
+    /* Standnummer-Schild: Kennzeichen jedes Abschnitts */
+    .schild {
+      display: inline-flex; align-items: stretch;
+      font-family: var(--schild); font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      font-size: 17px; line-height: 1;
+      margin-bottom: 22px;
     }
+    .schild b { background: var(--gelb); color: var(--tinte); padding: 7px 10px 6px; font-size: 22px; min-width: 2.1em; text-align: center; }
+    .schild span { border: 2px solid currentColor; border-left: 0; padding: 7px 12px 5px; display: flex; align-items: center; }
 
-    .nav-cta {
-      background: var(--navy);
-      color: #fff;
-      padding: 0.5rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: opacity .15s;
+    h1, h2, h3 { font-family: var(--schild); font-weight: 700; line-height: .98; letter-spacing: -.005em; }
+    h2 { font-size: clamp(44px, 6.4vw, 86px); text-transform: uppercase; margin-bottom: 26px; }
+    h3 { font-size: 30px; line-height: 1.05; }
+
+    .einleitung { font-size: 22px; line-height: 1.55; max-width: 34em; color: var(--tinte-2); }
+    .einleitung em { font-style: italic; }
+
+    /* ─── 0  Aufmacher ─── */
+    .aufmacher { padding: 72px 0 96px; border-bottom: 1px solid var(--linie); overflow: hidden; }
+    .aufmacher .rahmen { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
+    .aufmacher h1 { font-size: clamp(54px, 7vw, 104px); text-transform: uppercase; margin-bottom: 30px; }
+    .aufmacher h1 .anstrich { background: linear-gradient(transparent 62%, var(--gelb) 62%, var(--gelb) 92%, transparent 92%); padding: 0 .04em; }
+    .aufmacher .einleitung { margin-bottom: 34px; }
+    .aufmacher .knoepfe { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .aufmacher .hinweis { margin-top: 18px; font-size: 16px; color: var(--grau); font-style: italic; }
+    .ueberzeile { font-family: var(--mono); font-size: 14px; letter-spacing: .04em; color: var(--grau); margin-bottom: 22px; text-transform: uppercase; }
+
+    /* Die Kladde-Seite im Aufmacher */
+    .kladde {
+      position: relative;
+      background:
+        linear-gradient(90deg, transparent 46px, rgba(179,38,30,.45) 46px, rgba(179,38,30,.45) 48px, transparent 48px),
+        #fbf8f1;
+      border: 1px solid var(--linie);
+      box-shadow: 0 1px 0 #fff inset, 0 30px 60px -30px rgba(22,32,46,.45), 0 2px 6px rgba(22,32,46,.08);
+      transform: rotate(1.2deg);
+      padding: 0 0 18px 60px;
+      font-size: 15px;
     }
-
-    .nav-cta:hover { opacity: .85; }
-
-    /* ─── BUTTONS ─── */
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 2rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: opacity .15s, transform .1s;
-      cursor: pointer;
+    .kladde::before { /* Lochung */
+      content: ""; position: absolute; left: 16px; top: 40px; bottom: 40px; width: 12px;
+      background: radial-gradient(circle, var(--papier-2) 0 5px, transparent 6px) 0 0 / 12px 96px repeat-y;
     }
-
-    .btn:active { transform: scale(.98); }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { opacity: .87; }
-    .btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
-    .btn-outline:hover { background: var(--bg-subtle); }
-    .btn-lg { padding: 1rem 2.25rem; font-size: 1.05rem; }
-
-    /* ─── LAYOUT ─── */
-    .section { padding: 5rem 1.5rem; }
-    .section-alt { background: var(--bg-subtle); }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .container-narrow { max-width: 780px; margin: 0 auto; }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 0.75rem;
-    }
-
-    h2 {
-      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .lead {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin-bottom: 2.5rem;
-      line-height: 1.7;
-    }
-
-    /* ─── HERO ─── */
-    .hero {
-      background: linear-gradient(160deg, #f0f4fb 0%, #fff 55%);
-      padding: 5.5rem 1.5rem 5rem;
-    }
-
-    .hero-inner { max-width: 840px; margin: 0 auto; }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #e8f0fb;
-      color: var(--blue);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.13;
-      margin-bottom: 1.4rem;
-      max-width: 800px;
-    }
-
-    .hero-sub {
-      font-size: 1.2rem;
-      color: var(--text-muted);
-      max-width: 580px;
-      line-height: 1.7;
-      margin-bottom: 2rem;
-    }
-
-    .hero-bullets {
-      list-style: none;
-      margin-bottom: 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .hero-bullets li {
-      font-size: 1rem;
-      color: var(--text);
-      padding-left: 1.6rem;
+    .kladde-kopf, .zeile { display: grid; grid-template-columns: var(--spalten); gap: 10px; align-items: baseline; min-height: 42px; padding: 10px 18px 6px 0; border-bottom: 1px solid var(--linie); white-space: nowrap; }
+    .kladde { --spalten: 58px minmax(0, 1fr) 82px 66px 108px; }
+    .kladde-kopf { font-family: var(--schild); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: var(--grau); min-height: 50px; padding-top: 24px; border-bottom: 2px solid var(--tinte); }
+    .zeile.hand { font-family: var(--hand); font-size: 27px; line-height: 1; color: #23336b; padding-top: 12px; }
+    .zeile.hand > span:nth-child(5) { font-size: 24px; }
+    .zeile.hand .weg { text-decoration: line-through; text-decoration-thickness: 2px; }
+    .zeile.hand .krakel { letter-spacing: -.06em; filter: blur(.35px); }
+    .tippex { position: relative; }
+    .tippex::after { content: ""; position: absolute; left: 30%; right: -6px; top: -4px; bottom: -4px; background: #fffdf8; border-radius: 40% 60% 50% 45%; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+    .randnotiz { position: absolute; font-family: var(--hand); color: var(--rot); font-size: 28px; line-height: .9; transform: rotate(-6deg); white-space: nowrap; }
+    .randnotiz.eins { right: -34px; top: 62px; transform: rotate(-9deg); }
+    .riss {
+      height: 26px; margin: 14px 0 0 -60px;
+      background: var(--papier);
+      -webkit-mask: radial-gradient(circle at 8px 0, transparent 7px, #000 7.5px) 0 0 / 16px 100% repeat-x;
+              mask: radial-gradient(circle at 8px 0, transparent 7px, #000 7.5px) 0 0 / 16px 100% repeat-x;
       position: relative;
     }
+    .ab-jetzt { font-family: var(--schild); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 15px; display: flex; gap: 10px; align-items: center; padding: 16px 0 8px; border-bottom: 2px solid var(--tinte); margin-right: 18px; }
+    .ab-jetzt i { font-style: normal; background: var(--tinte); color: var(--gelb); padding: 3px 8px 2px; }
+    .zeile.druck { font-family: var(--mono); font-size: 13.5px; color: var(--tinte); padding-bottom: 8px; }
+    .zeile.druck small { display: block; font-size: 11.5px; color: var(--grau); margin-top: 2px; white-space: normal; }
+    .zeile.druck .laeuft { color: var(--gruen); font-weight: 500; }
+    .zeile.druck .laeuft::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gruen); margin-right: 6px; animation: puls 1.6s ease-in-out infinite; vertical-align: 1px; }
+    .geschuetzt { margin: 12px 18px 0 0; font-family: var(--mono); font-size: 12px; color: var(--grau); display: flex; gap: 8px; align-items: center; }
+    .geschuetzt svg { flex: none; }
 
-    .hero-bullets li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: var(--green);
-      font-weight: 700;
+    @keyframes puls { 50% { opacity: .25; } }
+    @keyframes erscheinen { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .zeile.druck { animation: erscheinen .5s ease-out both; }
+    .zeile.druck:nth-of-type(1) { animation-delay: .5s; }
+    .zeile.druck:nth-of-type(2) { animation-delay: 1.1s; }
+    .zeile.druck:nth-of-type(3) { animation-delay: 1.7s; }
+    @media (prefers-reduced-motion: reduce) { .zeile.druck, .zeile.druck .laeuft::before { animation: none; } }
+
+    /* ─── Laufband unter dem Aufmacher ─── */
+    .leiste { background: var(--tinte); color: var(--papier); font-family: var(--schild); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 16px; }
+    .leiste ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; padding: 15px 28px; white-space: nowrap; justify-content: center; max-width: var(--breite); margin: 0 auto; }
+    .leiste li::before { content: "■"; color: var(--gelb); margin-right: 10px; font-size: 11px; vertical-align: 3px; }
+
+    /* ─── 1  Der Abend am Stand ─── */
+    .abschnitt { padding: 120px 0; }
+    .abend-kopf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-bottom: 80px; }
+    .abend-kopf p { font-size: 21px; color: var(--tinte-2); }
+
+    .uhr { position: relative; }
+    .uhr::before { content: ""; position: absolute; left: 150px; top: 8px; bottom: 0; width: 2px; background: repeating-linear-gradient(180deg, var(--tinte) 0 6px, transparent 6px 12px); }
+    .moment { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 48px; padding-bottom: 96px; position: relative; }
+    .moment:last-child { padding-bottom: 0; }
+    .moment time { font-family: var(--schild); font-weight: 700; font-size: 50px; line-height: .9; padding-right: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+    .moment time::after { content: ""; position: absolute; left: 143px; top: 12px; width: 16px; height: 16px; background: var(--gelb); border: 2px solid var(--tinte); transform: rotate(45deg); }
+    .moment h3 { margin-bottom: 14px; }
+    .moment p { margin-bottom: 14px; }
+    .moment .frueher { font-family: var(--hand); color: var(--rot); font-size: 30px; line-height: 1; transform: rotate(-2deg); display: block; margin: 6px 0 16px; }
+    .moment .frueher::before { content: "früher: "; }
+    .moment ul { list-style: none; font-size: 17px; color: var(--tinte-2); }
+    .moment ul li { padding-left: 22px; position: relative; margin-bottom: 6px; }
+    .moment ul li::before { content: "—"; position: absolute; left: 0; color: var(--grau); }
+
+    .abb { margin: 0; }
+    .abb a { display: block; background: var(--tinte); padding: 10px; border-radius: 14px; box-shadow: 0 24px 50px -28px rgba(22,32,46,.6); transition: transform .2s ease; }
+    .abb a:hover { transform: translateY(-3px); }
+    .abb img { width: 100%; height: auto; border-radius: 6px; background: #fff; }
+    .abb figcaption { font-family: var(--mono); font-size: 13px; color: var(--grau); margin-top: 12px; line-height: 1.5; }
+    .abb figcaption b { color: var(--tinte); font-weight: 500; }
+
+    .zusatz { margin-top: 110px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--tinte); }
+    .zusatz > div { padding: 26px 30px 0 0; }
+    .zusatz > div + div { padding-left: 30px; border-left: 1px solid var(--linie); }
+    .zusatz h3 { font-size: 26px; margin-bottom: 8px; }
+    .zusatz p { font-size: 17px; color: var(--tinte-2); }
+
+    /* ─── 2  Das Jahr im Verein (Vorstand) ─── */
+    .vorstand { background: var(--tinte); color: var(--papier); }
+    .vorstand .einleitung, .vorstand .abend-kopf p { color: rgba(243,239,230,.78); }
+    .vorstand .schild span { border-color: rgba(243,239,230,.6); }
+
+    .hauptstueck { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; margin-bottom: 110px; }
+    .hauptstueck h3 { font-size: clamp(38px, 4.6vw, 60px); text-transform: uppercase; margin-bottom: 22px; }
+    .hauptstueck p { margin-bottom: 16px; color: rgba(243,239,230,.86); }
+    .zahlen { display: flex; gap: 34px; margin: 26px 0 10px; border-top: 1px solid rgba(243,239,230,.25); padding-top: 22px; }
+    .zahlen div { font-family: var(--mono); font-size: 13px; color: rgba(243,239,230,.7); line-height: 1.4; }
+    .zahlen strong { display: block; font-family: var(--schild); font-size: 52px; line-height: 1; color: var(--gelb); font-weight: 700; }
+    .blatt { position: relative; }
+    .blatt img { box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); transform: rotate(-1.5deg); border-radius: 2px; }
+    .blatt .stempel {
+      position: absolute; right: -8px; bottom: 34px; transform: rotate(-9deg);
+      font-family: var(--schild); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 22px; line-height: 1.05; text-align: center;
+      color: var(--gelb); border: 3px solid var(--gelb); padding: 8px 14px 6px; background: rgba(22,32,46,.88);
     }
+    .vorstand .abb a { background: #0d141e; }
+    .vorstand .abb figcaption { color: rgba(243,239,230,.6); }
+    .vorstand .abb figcaption b { color: var(--papier); }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
+    .vorgaenge { list-style: none; border-top: 2px solid var(--papier); }
+    .vorgang { display: grid; grid-template-columns: 70px minmax(0, .8fr) minmax(0, 1.2fr); gap: 0 40px; padding: 44px 0; border-bottom: 1px solid rgba(243,239,230,.22); align-items: start; }
+    .vorgang .nr { font-family: var(--mono); font-size: 14px; color: var(--gelb); padding-top: 8px; }
+    .vorgang h3 { font-size: 36px; text-transform: uppercase; margin-bottom: 14px; }
+    .vorgang p { font-size: 18px; color: rgba(243,239,230,.82); margin-bottom: 10px; }
+    .vorgang.ohne-bild { grid-template-columns: 70px minmax(0, .8fr) minmax(0, 1.2fr); }
+
+    /* ─── 3  Im Schützenhaus ─── */
+    .haus-bild { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; margin: 64px 0 90px; align-items: stretch; }
+    .haus { position: relative; border: 3px solid var(--tinte); border-top: 0; padding: 30px 30px 34px; margin-top: 90px; background: #fbf8f1; }
+    .haus::before { /* Dach */
+      content: ""; position: absolute; left: -3px; right: -3px; bottom: 100%; height: 90px;
+      background: var(--tinte);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%, calc(100% - 4px) 100%, 50% 4px, 4px 100%);
     }
+    .haus-name { position: absolute; top: -56px; left: 50%; transform: translateX(-50%); font-family: var(--schild); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 19px; white-space: nowrap; }
+    .haus-mitte { display: flex; justify-content: center; margin-bottom: 26px; }
+    .geraet { font-family: var(--mono); font-size: 14px; border: 2px solid var(--tinte); background: var(--papier); padding: 10px 12px; text-align: center; line-height: 1.35; }
+    .geraet b { display: block; font-family: var(--schild); font-size: 21px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .geraet.server { background: var(--tinte); color: var(--papier); padding: 14px 26px; }
+    .geraet.server b { color: var(--gelb); }
+    .geraete { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; position: relative; padding-top: 22px; }
+    .geraete::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 22px; border: 2px solid var(--tinte); border-bottom: 0; }
+    .geraete::after { content: ""; position: absolute; top: -26px; left: 50%; width: 2px; height: 26px; background: var(--tinte); }
+    .draussen { padding: 0 0 34px 34px; display: flex; flex-direction: column; justify-content: flex-end; gap: 18px; }
+    .draussen .geraet { border-style: dashed; background: transparent; text-align: left; }
+    .wolke { font-family: var(--schild); font-weight: 700; text-transform: uppercase; font-size: 34px; letter-spacing: .04em; color: var(--grau); position: relative; align-self: flex-start; }
+    .wolke s { text-decoration-color: var(--rot); text-decoration-thickness: 4px; }
+    .wolke span { font-family: var(--hand); text-transform: none; color: var(--rot); font-size: 30px; font-weight: 400; position: absolute; left: 105%; top: 2px; transform: rotate(-4deg); white-space: nowrap; }
+    .leitung { font-family: var(--mono); font-size: 13px; color: var(--grau); border-top: 2px dashed var(--grau); padding-top: 8px; }
 
-    .hero-note {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      margin-top: 1rem;
+    .fakten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--tinte); border-bottom: 2px solid var(--tinte); }
+    .fakten > div { padding: 30px 26px 30px 0; }
+    .fakten > div + div { padding-left: 26px; border-left: 1px solid var(--linie); }
+    .fakten strong { display: block; font-family: var(--schild); font-weight: 700; font-size: clamp(48px, 5.6vw, 76px); line-height: .9; margin-bottom: 12px; }
+    .fakten p { font-size: 16px; color: var(--tinte-2); line-height: 1.5; }
+
+    .nicht { margin-top: 90px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: start; }
+    .nicht h3 { font-size: 44px; text-transform: uppercase; }
+    .nicht ul { list-style: none; }
+    .nicht li { padding: 14px 0 14px 46px; border-bottom: 1px solid var(--linie); position: relative; font-size: 18px; }
+    .nicht li::before { content: "✕"; position: absolute; left: 6px; top: 12px; font-family: var(--schild); font-weight: 700; color: var(--rot); font-size: 24px; }
+    .nicht li b { font-family: var(--schild); font-size: 22px; letter-spacing: .02em; text-transform: uppercase; margin-right: 6px; }
+
+    /* ─── 4  Register ─── */
+    .register-bereich { background: var(--papier-2); border-top: 1px solid var(--linie); }
+    .register { columns: 3 300px; column-gap: 46px; column-rule: 1px solid var(--linie); margin-top: 60px; }
+    .register .gruppe { break-inside: avoid; margin-bottom: 26px; }
+    .register .buchstabe { font-family: var(--schild); font-weight: 700; font-size: 44px; line-height: 1; color: var(--tinte); border-bottom: 3px solid var(--gelb); display: inline-block; margin: 0 0 14px; }
+    .register dl { margin: 0; }
+    .eintrag { break-inside: avoid; margin-bottom: 18px; }
+    .eintrag dt { font-family: var(--schild); font-weight: 700; font-size: 21px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.15; }
+    .eintrag dd { font-size: 16px; line-height: 1.55; color: var(--tinte-2); }
+
+    /* ─── 5  Kontakt ─── */
+    .kontakt { background: var(--gelb); color: var(--tinte); padding: 110px 0; }
+    .kontakt .rahmen { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+    .kontakt h2 { margin-bottom: 0; }
+    .kontakt .schild b { background: var(--tinte); color: var(--gelb); }
+    .kontakt p { font-size: 20px; margin-bottom: 22px; }
+    .kontakt .knopf { background: var(--tinte); color: var(--papier); border-color: var(--tinte); }
+    .kontakt .knopf.hohl { background: transparent; color: var(--tinte); }
+    .kontakt .knoepfe { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+    .kontakt .klein-text { font-size: 16px; font-style: italic; }
+
+    footer { background: var(--tinte); color: rgba(243,239,230,.65); font-family: var(--mono); font-size: 13px; padding: 34px 0; }
+    footer .rahmen { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; justify-content: space-between; }
+    footer a { color: var(--papier); }
+    footer .marke { color: var(--papier); font-size: 22px; }
+
+    /* ─── Anpassung an kleinere Bildschirme ─── */
+    @media (max-width: 1060px) {
+      .kopf nav a:not(.knopf) { display: none; }
+      .aufmacher .rahmen { grid-template-columns: 1fr; gap: 64px; }
+      .kladde { max-width: 640px; }
+      .moment { grid-template-columns: 110px minmax(0, 1fr); }
+      .moment .abb { grid-column: 2; margin-top: 18px; }
+      .uhr::before { left: 110px; }
+      .moment time { font-size: 40px; }
+      .moment time::after { left: 103px; }
+      .hauptstueck { grid-template-columns: 1fr; }
+      .haus-bild { grid-template-columns: 1fr; }
+      .draussen { padding: 34px 0 0; }
+      .fakten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fakten > div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .fakten > div:nth-child(n+3) { border-top: 1px solid var(--linie); }
     }
-
-    /* ─── PROBLEM ─── */
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.25rem;
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      .rahmen { padding: 0 20px; }
+      .kopf .rahmen { gap: 12px; }
+      .aufmacher { padding: 44px 0 64px; }
+      .abschnitt { padding: 80px 0; }
+      .abend-kopf, .nicht, .kontakt .rahmen { grid-template-columns: 1fr; gap: 24px; }
+      .abend-kopf { margin-bottom: 56px; }
+      .einleitung { font-size: 19px; }
+      .kladde { transform: none; padding-left: 40px; font-size: 13px; }
+      .kladde { background:
+        linear-gradient(90deg, transparent 30px, rgba(179,38,30,.45) 30px, rgba(179,38,30,.45) 32px, transparent 32px), #fbf8f1; }
+      .kladde::before { left: 9px; width: 10px; }
+      .riss { margin-left: -40px; }
+      .kladde { --spalten: 42px minmax(0, 1fr) 44px 92px; }
+      .kladde-kopf, .zeile { gap: 6px; padding-right: 10px; }
+      .ab-jetzt { margin-right: 10px; }
+      .kladde-kopf > :nth-child(3), .zeile > :nth-child(3) { display: none; }
+      .zeile.hand { font-size: 22px; }
+      .zeile.druck { font-size: 12px; }
+      .randnotiz { font-size: 23px; }
+      .randnotiz.eins { right: 6px; top: 50px; }
+      .uhr::before { left: 9px; }
+      .moment { grid-template-columns: 1fr; padding-left: 34px; padding-bottom: 72px; }
+      .moment time { text-align: left; font-size: 40px; margin-bottom: 12px; padding: 0; }
+      .moment time::after { left: 2px; top: 10px; }
+      .moment .abb { grid-column: 1; }
+      .zusatz { grid-template-columns: 1fr; }
+      .zusatz > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--linie); margin-top: 22px; }
+      .vorgang, .vorgang.ohne-bild { grid-template-columns: 1fr; padding: 34px 0; }
+      .vorgang .nr { padding-top: 0; margin-bottom: 8px; }
+      .vorgang .abb { margin-top: 18px; }
+      .haus { padding: 24px 16px 22px; }
+      .geraete { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .geraete::before { left: 25%; right: 25%; }
+      .geraet { font-size: 12.5px; }
+      .geraet b { font-size: 18px; }
+      .wolke span { position: static; display: block; margin-top: 4px; }
+      .fakten { grid-template-columns: 1fr; }
+      .fakten > div, .fakten > div + div { padding: 24px 0; border-left: 0; }
+      .fakten > div + div { border-top: 1px solid var(--linie); }
+      .leiste { font-size: 15px; }
+      .leiste ul { justify-content: flex-start; padding: 14px 20px; }
+      .blatt .stempel { right: 4px; font-size: 18px; }
+      .zahlen { gap: 22px; }
+      .zahlen strong { font-size: 42px; }
     }
-
-    .problem-card {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
+    @media (max-width: 420px) {
+      .kopf .knopf { display: none; }
     }
-
-    .problem-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-
-    .problem-card h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 0.4rem;
-    }
-
-    .problem-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
-
-    /* ─── LÖSUNG ─── */
-    .solution-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .solution-step { display: flex; gap: 1.1rem; align-items: flex-start; }
-
-    .step-number {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .solution-step h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
-    .solution-step p  { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-
-    /* ─── VERGLEICH ─── */
-    .compare-scroll { overflow-x: auto; }
-
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      margin-top: 1.5rem;
-    }
-
-    .compare-table th {
-      padding: 1rem 1.25rem;
-      text-align: left;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-
-    .compare-table th:first-child { background: #f0f4fb; color: var(--text-muted); }
-    .compare-table th.col-other   { background: #f5f5f5; color: #888; }
-    .compare-table th.col-sk      { background: var(--navy); color: #fff; }
-
-    .compare-table td {
-      padding: 0.85rem 1.25rem;
-      font-size: 0.92rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .compare-table tr:nth-child(even) td            { background: #fafbfd; }
-    .compare-table tr:nth-child(even) td.col-sk-val { background: #f0f6ff; }
-    .compare-table td.col-sk-val    { color: var(--navy); font-weight: 600; }
-    .compare-table td.col-other-val { color: #999; }
-    .check-yes { color: var(--green); font-weight: 700; }
-    .check-no  { color: #c00; font-weight: 700; }
-
-    /* ─── FUNKTIONEN ─── */
-    .box-extras {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
-    }
-
-    .box-extra {
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-    }
-
-    .box-extra-title { font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; font-size: 0.95rem; }
-    .box-extra p     { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; }
-
-    /* ─── VERTRAUEN ─── */
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .trust-card {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .trust-icon { font-size: 2rem; margin-bottom: 0.75rem; }
-    .trust-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
-    .trust-card p  { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
-
-    /* ─── EINBLICK (Bildschirmfotos) ─── */
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-      align-items: start;
-      gap: 1.75rem;
-    }
-    .shot { margin: 0; }
-    .shot a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-md); background: #fff; }
-    .shot img { display: block; width: 100%; height: auto; }
-    .shot figcaption { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.7rem; line-height: 1.55; }
-    .shot figcaption strong { color: var(--navy); }
-    .shots-note { margin-top: 1.75rem; font-size: 0.85rem; color: var(--text-muted); text-align: center; }
-
-    /* ─── FINALER CTA ─── */
-    .final-cta {
-      background: var(--navy);
-      padding: 5rem 1.5rem;
-      text-align: center;
-      color: #fff;
-    }
-
-    .final-cta h2   { color: #fff; }
-    .final-cta .lead { color: rgba(255,255,255,.75); margin: 0 auto 2rem; }
-    .final-cta .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); }
-    .final-cta .btn-outline:hover { background: rgba(255,255,255,.1); }
-
-    .final-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: #111827;
-      color: rgba(255,255,255,.5);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-
-    footer p   { font-size: 0.85rem; margin-bottom: 0.3rem; }
-    footer a   { color: rgba(255,255,255,.75); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    .footer-divider {
-      border: none;
-      border-top: 1px solid rgba(255,255,255,.1);
-      margin: 1.25rem auto;
-      max-width: 400px;
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 640px) {
-      .hero  { padding: 3.5rem 1.25rem 3rem; }
-      .section { padding: 3.5rem 1.25rem; }
-      .box-steps { flex-direction: column; align-items: flex-start; }
-      .box-arrow { transform: rotate(90deg); }
-      .compare-table { font-size: 0.82rem; }
-      .compare-table th, .compare-table td { padding: 0.65rem 0.75rem; }
-    }
-    .nav-logo-sub { font-size: 0.75rem; font-weight: 500; opacity: 0.75; margin-left: 0.5rem; padding-left: 0.5rem; border-left: 1px solid currentColor; }
-    @media (max-width: 480px) { .nav-logo-sub { display: none; } }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">
-      <span class="nav-logo-icon" aria-hidden="true"><svg viewBox="0 0 64 64" width="24" height="24" fill="none"><g transform="translate(5 0) skewX(-12)"><path d="M6 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H37" stroke="#f8fafc" stroke-width="13"/><path d="M16 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H33" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="51" cy="12" r="9.5" stroke="#f8fafc" stroke-width="3.8"/><circle cx="51" cy="12" r="3.6" fill="#facc15"/></svg></span>
-      StandLotse<span class="nav-logo-sub">Digitale Schießkladde</span>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="rahmen">
+    <a href="#" class="marke" aria-label="StandLotse – zum Seitenanfang">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><g transform="translate(5 0) skewX(-12)"><path d="M6 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H37" stroke="#f3efe6" stroke-width="13"/><path d="M16 51 H35 A8.5 8.5 0 0 0 35 34 H24 A8.5 8.5 0 0 1 24 17 H33" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="51" cy="12" r="9.5" stroke="#f3efe6" stroke-width="3.8"/><circle cx="51" cy="12" r="3.6" fill="#facc15"/></svg>
+      StandLotse
     </a>
-    <a href="#demo" class="nav-cta">Demo anfragen</a>
+    <nav aria-label="Abschnitte">
+      <a href="#aufsicht">Standaufsicht</a>
+      <a href="#vorstand">Vorstand</a>
+      <a href="#schuetzenhaus">Im Verein</a>
+      <a href="#register">Register</a>
+      <a href="#kontakt" class="knopf klein">Demo anfragen</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- ═══════════════════════════════════════════════════════════
-     1. HERO
-════════════════════════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-inner">
-    <span class="hero-eyebrow">StandLotse · Die digitale Schießkladde für Schützenvereine</span>
-    <h1>Die digitale Standaufsicht,<br/>die im Verein bleibt.</h1>
-    <p class="hero-sub">
-      Belegung, Schießkladde, Jugendschutz und Kasse am Stand in einer App — so einfach, dass auch wer nur
-      zweimal im Jahr Aufsicht macht, sicher durch den Abend kommt. Läuft auf eigener Hardware im Vereinsnetz.
-    </p>
-    <ul class="hero-bullets">
-      <li>Die Bedienhilfe führt die Aufsicht Schritt für Schritt — mit Rückfrage bei Jugendlichen nach § 27 WaffG und Betreuer bei erlaubnispflichtigen Waffen.</li>
-      <li>Die Kladde führt sich selbst, den Bedürfnisnachweis je Mitglied gibt es auf Knopfdruck.</li>
-      <li>Freie und belegte Stände auf einen Blick, auf jedem Tablet, Handy oder PC.</li>
-      <li>Alle Daten bleiben im Vereinsnetzwerk — keine Cloud, kein Internet im Betrieb.</li>
-    </ul>
-    <div class="hero-actions">
-      <a href="#demo" class="btn btn-primary btn-lg">Demo anfragen</a>
-      <a href="#einblick" class="btn btn-outline btn-lg">Bildschirmfotos ansehen</a>
+<main id="inhalt">
+
+<!-- ═══ Aufmacher ═══════════════════════════════════════════════ -->
+<section class="aufmacher">
+  <div class="rahmen">
+    <div>
+      <p class="ueberzeile">Die digitale Schießkladde für Schützenvereine</p>
+      <h1>Die Kladde führt sich <span class="anstrich">jetzt selbst.</span></h1>
+      <p class="einleitung">
+        StandLotse begleitet die Standaufsicht durch den Abend: belegen, Jugendliche prüfen, kassieren, Feierabend.
+        Die Schießkladde entsteht dabei nebenher. Sie ist lesbar, vollständig und gegen Ändern geschützt.
+        Das Ganze läuft auf einem kleinen PC im Schützenhaus, <em>ohne Cloud</em>.
+      </p>
+      <div class="knoepfe">
+        <a href="#kontakt" class="knopf">Demo anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+        <a href="#aufsicht" class="knopf hohl">Einen Abend ansehen</a>
+      </div>
+      <p class="hinweis">Eine echte Demo mit erfundenen Vereinsdaten zeige ich Ihnen gern auf Anfrage.</p>
     </div>
-    <p class="hero-note">Eine echte Demo mit erfundenen Vereinsdaten zeige ich Ihnen gern auf Anfrage.</p>
+
+    <figure class="kladde" aria-label="Eine Seite der Schießkladde: oben drei unleserliche, durchgestrichene Einträge von Hand, darunter dieselben Abende sauber von StandLotse eingetragen">
+      <div class="kladde-kopf" aria-hidden="true"><span>Datum</span><span>Name</span><span>Waffe</span><span>Stand</span><span>Zeit</span></div>
+      <div class="zeile hand" aria-hidden="true"><span>12.3.</span><span><span class="weg">Lindner</span> Linde?</span><span>LG</span><span>1</span><span>19:10 –</span></div>
+      <div class="zeile hand" aria-hidden="true"><span>12.3.</span><span class="krakel">Rhnr, Yv.</span><span>LG</span><span>?</span><span>19:3o–20:15</span></div>
+      <div class="zeile hand" aria-hidden="true"><span>12.3.</span><span class="tippex">Specht U.</span><span>.22</span><span>2</span><span></span></div>
+      <span class="randnotiz eins" aria-hidden="true">Ende fehlt!</span>
+      <div class="riss" aria-hidden="true"></div>
+      <div class="ab-jetzt"><i>StandLotse</i> derselbe Abend</div>
+      <div>
+        <div class="zeile druck"><span>12.03.</span><span>Linde, Jonas</span><span>LG 4,5</span><span>10m/1</span><span>19:10–20:12</span></div>
+        <div class="zeile druck"><span>12.03.</span><span>Reiher, Yvonne<small>13 J. · Obhut bestätigt</small></span><span>LG 4,5</span><span>10m/4</span><span>19:20–20:05</span></div>
+        <div class="zeile druck"><span>12.03.</span><span>Specht, Uwe</span><span>KK .22lr</span><span>50m/2</span><span class="laeuft">läuft</span></div>
+      </div>
+      <p class="geschuetzt"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 7V4.5a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> In der Datenbank gegen Ändern und Löschen geschützt.</p>
+    </figure>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     2. PROBLEM
-════════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="problem">
-  <div class="container">
-    <span class="section-label">Das kennen Sie</span>
-    <h2>Handschrift, Regeln im Kopf,<br/>Termine von Hand zählen.</h2>
-    <p class="lead">
-      Die Schießkladde ist der Nachweis der Schießaktivität: Der Schützenverband verlangt ihn, und Mitglieder brauchen
-      ihn für ihr waffenrechtliches Bedürfnis (§ 14 WaffG). In den meisten Vereinen wird sie noch von Hand geführt —
-      und die Aufsicht muss nebenbei viele Regeln im Kopf haben.
-    </p>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="problem-icon">✍️</div>
-        <h3>Handschrift, Durchstreichungen, Tipp-Ex</h3>
-        <p>Die Kladde auf Papier ist zulässig, aber oft schwer lesbar, lückenhaft und im Nachhinein kaum zu prüfen. Digital ist jeder Eintrag vollständig, lesbar und gegen nachträgliches Ändern geschützt.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">❓</div>
-        <h3>Ist noch ein Stand frei?</h3>
-        <p>Wer ankommt und einen Stand sucht, muss fragen oder selbst nachschauen gehen. Ein Live-Überblick über alle Stände existiert nicht — der Aufsicht fehlt die schnelle Übersicht.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">📂</div>
-        <h3>Bedürfnisnachweis von Hand</h3>
-        <p>Braucht ein Mitglied den Nachweis für die Waffenbehörde, blättert der Vorstand durch Kladden und zählt Termine. Mit StandLotse gibt es das PDF je Mitglied auf Knopfdruck: Termine je Waffenkategorie in 12 und 24 Monaten.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">🧒</div>
-        <h3>Jugendliche am Stand</h3>
-        <p>Ab welchem Alter mit welcher Waffe, wer braucht Obhut, wo fehlt die Einwilligung der Eltern? Das alles muss die Aufsicht im Kopf haben. StandLotse fragt beim Belegen genau das Richtige.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">🙋</div>
-        <h3>Aufsicht nur ab und zu</h3>
-        <p>Wer selten Standaufsicht macht, ist unsicher: Was muss ich eintragen, was kassieren, was am Ende abschließen? Die Bedienhilfe führt durch jeden Ablauf und speichert erst nach einer Zusammenfassung.</p>
-      </div>
-      <div class="problem-card">
-        <div class="problem-icon">🌐</div>
-        <h3>Cloud-Lösungen? Kann riskant sein.</h3>
-        <p>Wer Mitgliederdaten in eine Cloud-Lösung gibt, gibt auch die Kontrolle darüber ab. Wer speichert was, wie lange, auf welchen Servern? Das bleibt oft unklar.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="leiste" aria-label="Das Wichtigste in Kürze">
+  <ul>
+    <li>Bedienhilfe Schritt für Schritt</li>
+    <li>Jugendschutz nach § 27 WaffG</li>
+    <li>Bedürfnisnachweis auf Knopfdruck</li>
+    <li>Kasse am Stand</li>
+    <li>Kein Internet im Betrieb</li>
+  </ul>
+</div>
 
-<!-- ═══════════════════════════════════════════════════════════
-     3. LÖSUNG
-════════════════════════════════════════════════════════════ -->
-<section class="section" id="loesung">
-  <div class="container">
-    <span class="section-label">Die Lösung</span>
-    <h2>Live sehen, was am Stand passiert.<br/>Ohne Aufwand, ohne Cloud.</h2>
-    <p class="lead">
-      StandLotse zeigt in Echtzeit, welche Stände frei, belegt oder gesperrt sind.
-      Jeder Eintrag in die Schießkladde passiert automatisch, vollständig und lesbar.
-    </p>
-    <div class="solution-steps">
-      <div class="solution-step">
-        <div class="step-number">1</div>
+<!-- ═══ 1  Der Abend am Stand ═══════════════════════════════════ -->
+<section class="abschnitt" id="aufsicht" aria-labelledby="aufsicht-titel">
+  <div class="rahmen">
+    <div class="abend-kopf">
+      <div>
+        <div class="schild"><b>1</b><span>Für die Standaufsicht</span></div>
+        <h2 id="aufsicht-titel">Ein Abend am Stand.</h2>
+      </div>
+      <p>
+        Viele machen nur ein paar Mal im Jahr Aufsicht, die Regeln sollen sie trotzdem alle kennen.
+        StandLotse hat sie dabei. Die Bedienhilfe fragt im richtigen Moment das Richtige und speichert erst,
+        wenn alles in ganzen Sätzen bestätigt ist.
+      </p>
+    </div>
+
+    <div class="uhr">
+      <article class="moment">
+        <time>18:45</time>
         <div>
-          <h3>Schütze meldet sich an</h3>
-          <p>Name auswählen oder RFID-Karte ans Lesegerät halten. Fertig. Der Stand ist belegt, die Kladde führt sich selbst.</p>
+          <h3>Aufsicht übernehmen</h3>
+          <p>Karte ans Lesegerät, schon ist die Aufsicht angemeldet, ganz ohne Passwort. Sie öffnet den Bereich in der Standübersicht.
+            Ist die Bedienhilfe an, stehen große Schaltflächen für alles bereit, was am Stand passiert.</p>
+          <span class="frueher">Wo war nochmal der Schlüssel zur Kladde?</span>
+          <ul>
+            <li>Tablet am Stand und PC im Büro arbeiten gleichzeitig.</li>
+            <li>Nach einer Pause sperrt sich das Tablet und zeigt nur noch die Stände.</li>
+          </ul>
+        </div>
+        <figure class="abb">
+          <a href="bilder/dashboard-bedienhilfe.webp"><img src="bilder/dashboard-bedienhilfe.webp" alt="Startseite mit eingeschalteter Bedienhilfe: große Schaltflächen wie „Ein Schütze möchte schießen“, „Ein Schütze ist fertig“, Leihgeräte und Verkauf" loading="lazy" width="1600" height="1000" /></a>
+          <figcaption><b>Bedienhilfe.</b> Große Schaltflächen statt Menüs.</figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <time>19:20</time>
+        <div>
+          <h3>Yvonne, 13, möchte Luftgewehr schießen</h3>
+          <p>Bei Minderjährigen fragt StandLotse beim Belegen nach § 27 WaffG: Ist sie alt genug für diese Waffe?
+            Wer hat die Obhut, zusätzlich zur Standaufsicht? Bei Gästen kommt die Einwilligung der Eltern dazu.
+            Unter dem Mindestalter geht es nur mit einer Ausnahmegenehmigung der Behörde, die der Vorstand im Profil hinterlegt.</p>
+          <span class="frueher">Ab wann darf die eigentlich KK?</span>
+          <ul>
+            <li>Luftdruck und Armbrust ab 12, Kleinkaliber und Flinte ab 14.</li>
+            <li>In die Kladde kommt nur, was bestätigt wurde, ohne den Namen der Obhut.</li>
+          </ul>
+        </div>
+        <figure class="abb">
+          <a href="bilder/belegen-jugend.webp"><img src="bilder/belegen-jugend.webp" alt="Schritt „Alter und Aufsicht“: Yvonne ist 13 Jahre alt, die App fragt nach einer geeigneten Person für die Obhut zusätzlich zur Standaufsicht" loading="lazy" width="1060" height="560" /></a>
+          <figcaption><b>Alter und Obhut.</b> Die Frage kommt nur, wenn sie nötig ist.</figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <time>19:31</time>
+        <div>
+          <h3>Dieter kommt als Gast</h3>
+          <p>Name tippen oder Karte auflegen, Bereich und Waffe wählen, den nächsten freien Stand sucht StandLotse aus.
+            Am Ende steht alles in ganzen Sätzen da, dazu, was noch zu kassieren ist. Ein Tipp auf „Bar bezahlt“, erst dann wird belegt.</p>
+          <span class="frueher">Hat der schon bezahlt?</span>
+          <ul>
+            <li>Wer erlaubnispflichtige Waffen nicht allein schießen darf, bekommt die Frage nach dem Betreuer.</li>
+            <li>Zu starke Munition für den Stand? Die Joule-Grenze kommt aus der Standzulassung, die App warnt.</li>
+            <li>Mitglieder mit Standpauschale zahlen nichts, die Standgebühr wird nie doppelt kassiert.</li>
+          </ul>
+        </div>
+        <figure class="abb">
+          <a href="bilder/belegen-zusammenfassung.webp"><img src="bilder/belegen-zusammenfassung.webp" alt="Schritt „Stimmt das so?“: noch zu kassieren 4,50 € Standgebühr mit der Schaltfläche „Bar bezahlt“, darunter Stand, Disziplin und Leihgeräte in ganzen Sätzen" loading="lazy" width="1060" height="1038" /></a>
+          <figcaption><b>Stimmt das so?</b> Erst prüfen, dann speichern.</figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <time>20:40</time>
+        <div>
+          <h3>Alle Stände im Blick</h3>
+          <p>Wer schießt wo, seit wann, mit Pauschale oder bezahlter Standgebühr. Wer schon über eine Stunde auf dem Stand steht,
+            wird mit „noch da?“ hervorgehoben. Standwechsel, Leihgeräte und Verkauf gehen von hier aus.
+            Ein defekter Stand ist mit einem Tipp gemeldet, auf Wunsch mit E-Mail an den Standwart.</p>
+          <span class="frueher">Ist auf der 25 m noch was frei?</span>
+        </div>
+        <figure class="abb">
+          <a href="bilder/dashboard-staende.webp"><img src="bilder/dashboard-staende.webp" alt="Standübersicht: belegte und freie Stände je Bereich mit Namen, Waffe und Uhrzeit" loading="lazy" width="1600" height="1000" /></a>
+          <figcaption><b>Standübersicht.</b> Auf jedem Tablet, Handy oder PC im Vereinsnetz.</figcaption>
+        </figure>
+      </article>
+
+      <article class="moment">
+        <time>21:50</time>
+        <div>
+          <h3>Feierabend</h3>
+          <p>„Schießbetrieb beenden“ führt durch den Rundgang: offene Stände, ausstehende Leihgeräte, die eigene Checkliste des Vereins.
+            Wer noch schießt, wird gleich aus der Liste beendet, und am Ende trägt sich die Aufsicht aus.</p>
+          <p>Die Kladde ist zu diesem Zeitpunkt fertig. Es gibt nichts nachzutragen, abzuschreiben oder einzusammeln.</p>
+          <span class="frueher">Wer hat das Licht auf der 50 m angelassen?</span>
+        </div>
+        <figure class="abb">
+          <a href="bilder/betriebsende.webp"><img src="bilder/betriebsende.webp" alt="Rundgang „Schießbetrieb beenden“, Schritt „Sind alle fertig?“: Liste der noch belegten Stände mit „Training beenden“" loading="lazy" width="1060" height="895" /></a>
+          <figcaption><b>Schießbetrieb beenden.</b> Der Rundgang mit allem, was noch offen ist.</figcaption>
+        </figure>
+      </article>
+    </div>
+
+    <div class="zusatz">
+      <div>
+        <h3>Üben ohne Folgen</h3>
+        <p>Vor dem ersten Dienst lässt sich alles im deutlich gekennzeichneten Übungsmodus ausprobieren, unter dem eigenen Namen. Nichts davon landet in der Kladde.</p>
+      </div>
+      <div>
+        <h3>Vertan? Zurück.</h3>
+        <p>Direkt nach dem Belegen nimmt „Ich habe mich vertan“ alles zurück. Später wird berichtigt, nicht überschrieben: Der alte Wert bleibt mit Grund im Verlauf.</p>
+      </div>
+      <div>
+        <h3>Groß und auf Papier</h3>
+        <p>Größere Schrift auf Knopfdruck und eine Kurzanleitung zum Ausdrucken für neben das Tablet. Fällt der Server aus, geht es mit Papiervorlagen weiter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2  Das Jahr im Verein ═══════════════════════════════════ -->
+<section class="abschnitt vorstand" id="vorstand" aria-labelledby="vorstand-titel">
+  <div class="rahmen">
+    <div class="abend-kopf">
+      <div>
+        <div class="schild"><b>2</b><span>Für den Vorstand</span></div>
+        <h2 id="vorstand-titel">Ein Jahr im Verein.</h2>
+      </div>
+      <p>
+        Was am Stand eingetragen wird, ist für den Vorstand schon sortiert: Nachweise, Kasse, Auswertungen
+        und das Archiv. Wer was sehen und ändern darf, legt der Verein selbst fest.
+      </p>
+    </div>
+
+    <div class="hauptstueck">
+      <div>
+        <h3>Der Bedürfnis&shy;nachweis in einer Minute.</h3>
+        <p>Ein Mitglied braucht den Nachweis der Schießaktivität für die Waffenbehörde (§ 14 WaffG). Früher hieß das:
+          Kladden durchblättern und Termine zählen. Mit StandLotse wählt man Mitglied und Stichtag, und das PDF ist fertig.</p>
+        <p>Es zeigt die Termine je Waffenkategorie in 12 und 24 Monaten, Monate und Quartale mit Termin und die Liste aller Termine.
+          Termine nur mit Leihwaffe sind gekennzeichnet. Bewertet wird nichts, das tut die Behörde.</p>
+        <div class="zahlen">
+          <div><strong>12</strong>Monate</div>
+          <div><strong>24</strong>Monate</div>
+          <div><strong>1</strong>PDF je Mitglied</div>
         </div>
       </div>
-      <div class="solution-step">
-        <div class="step-number">2</div>
+      <figure class="blatt abb">
+        <a href="bilder/beduerfnisnachweis.webp"><img src="bilder/beduerfnisnachweis.webp" alt="Erste Seite des PDFs „Nachweis der Schießaktivität“ mit Zusammenfassung je Waffenkategorie und Terminliste" loading="lazy" width="1596" height="1173" /></a>
+        <span class="stempel" aria-hidden="true">auf<br/>Knopfdruck</span>
+      </figure>
+    </div>
+
+    <ol class="vorgaenge">
+      <li class="vorgang">
+        <span class="nr">2.1</span>
         <div>
-          <h3>Standaufsicht hat den Überblick</h3>
-          <p>Auf dem Bildschirm sieht die Aufsicht alle Stände auf einen Blick: wer schießt, wie lange, auf welchem Stand. Wer selten Aufsicht macht, schaltet die Bedienhilfe ein: große Schaltflächen führen Schritt für Schritt durch „Ein Schütze möchte schießen“ (Mitglied oder Gast, Waffe und Kaliber, der nächste freie Stand wird automatisch gewählt), „Ein Schütze ist fertig“, Standwechsel, Leihgeräte und den Feierabend-Rundgang – gespeichert wird erst nach einer Zusammenfassung in ganzen Sätzen. Bei Kindern und Jugendlichen fragt sie nach Alter und Obhut (§ 27 WaffG), bei erlaubnispflichtigen Waffen nach dem Betreuer, wenn das Mitglied nicht allein schießen darf, und am Ende steht, was noch zu kassieren ist. Gesucht wird einfach nach dem Namen; wer eine Karte hat, legt sie auf. Wer sich vertippt hat, nimmt die Belegung direkt danach mit „Ich habe mich vertan“ zurück. Vor dem ersten Dienst lässt sich alles im deutlich gekennzeichneten Übungsmodus ohne Folgen ausprobieren, als Aufsicht mit dem eigenen Namen; dazu gibt es größere Schrift auf Knopfdruck und eine Kurzanleitung zum Ausdrucken für neben das Tablet. Wer schon über eine Stunde auf dem Stand steht, wird mit „noch da?“ hervorgehoben, damit niemand vergessen wird auszutragen.</p>
+          <h3>Die Kladde auswerten</h3>
+          <p>Schnellfilter wie „Dieses Jahr“ oder „Nur erlaubnispflichtige Waffen“. „Jeder Schütze einmal“ zählt die aktiven Schützen samt Schießtagen.
+            Die Ansicht „Standaufsichten“ zeigt, wer wann Dienst hatte.</p>
+          <p>Jede Suche gibt es als Excel und als PDF, auch direkt per E-Mail.</p>
+        </div>
+        <figure class="abb">
+          <a href="bilder/kladde.webp"><img src="bilder/kladde.webp" alt="Schießkladde mit Schnellfiltern und Einträgen" loading="lazy" width="1600" height="1000" /></a>
+          <figcaption><b>Schießkladde.</b> Laufende Belegungen stehen grau oben.</figcaption>
+        </figure>
+      </li>
+      <li class="vorgang">
+        <span class="nr">2.2</span>
+        <div>
+          <h3>Die Kasse stimmt</h3>
+          <p>Standgebühr, Munition und Diabolos kassiert die Aufsicht bar am Stand. Alles landet in einem Kassenbuch, das sich nicht nachträglich ändern lässt.
+            Was offen bleibt, steht dort als „Nicht bezahlt“.</p>
+          <p>Mitglieder mit Standpauschale zahlen bis zum Ablaufdatum nichts. Für Kinder und Jugendliche gibt es eigene Preise. Der Export geht an die Kassenführung.</p>
+        </div>
+        <figure class="abb">
+          <a href="bilder/kassenbuch.webp"><img src="bilder/kassenbuch.webp" alt="Kassenbuch mit Summen je Abend und je Position" loading="lazy" width="1600" height="1000" /></a>
+          <figcaption><b>Kassenbuch.</b> Summen je Abend und je Position.</figcaption>
+        </figure>
+      </li>
+      <li class="vorgang">
+        <span class="nr">2.3</span>
+        <div>
+          <h3>Wissen, was los ist</h3>
+          <p>Schützen pro Trainingstag, Auslastung je Stand, Stoßzeiten, Lang- und Kurzwaffen. Damit lässt sich belegen,
+            ob der zweite Trainingsabend gebraucht wird.</p>
+        </div>
+        <figure class="abb">
+          <a href="bilder/statistik.webp"><img src="bilder/statistik.webp" alt="Statistik mit Kennzahlen und Balkendiagramm „Schützen pro Trainingstag“" loading="lazy" width="1600" height="1000" /></a>
+          <figcaption><b>Statistik.</b> Längere Zeiträume sieht nur der Vorstand.</figcaption>
+        </figure>
+      </li>
+      <li class="vorgang ohne-bild">
+        <span class="nr">2.4</span>
+        <div>
+          <h3>Jede Nacht um 00:05</h3>
+        </div>
+        <div>
+          <p>StandLotse sichert die Datenbank, auf Wunsch verschlüsselt außer Haus, zum Beispiel ins Microsoft 365 des Vereins. Den Schlüssel hat nur der Vorstand.
+            Jeder Schießtag landet als PDF im SharePoint, lesbar auch ohne die App, das Kassenbuch daneben.</p>
+          <p>Morgens kommt eine kurze E-Mail, ob alles geklappt hat, auf Wunsch nur bei Fehlern.</p>
+        </div>
+      </li>
+      <li class="vorgang ohne-bild">
+        <span class="nr">2.5</span>
+        <div>
+          <h3>Fristen, die sich selbst einhalten</h3>
+        </div>
+        <div>
+          <p>Kladde-Einträge bleiben 24 Monate vollständig, dazu ein einstellbarer Puffer von bis zu 6 Monaten. Danach entfernt der nächtliche Lauf die Namen.
+            Gelöscht wird ein Eintrag nie, er wird nur gesperrt, mit Begründung. Die Datenschutz-Unterlagen für den Vorstand liegen bei.</p>
+        </div>
+      </li>
+      <li class="vorgang ohne-bild">
+        <span class="nr">2.6</span>
+        <div>
+          <h3>Wer darf was</h3>
+        </div>
+        <div>
+          <p>Standaufsicht, Vorstand und Vorstand-Admin sehen und dürfen jeweils nur, was sie sollen. Der Vorstand vergibt die Rechte selbst und bestellt, wer Standaufsicht machen darf.
+            Er bestätigt auch, wer mit erlaubnispflichtigen Waffen ohne Betreuer schießen darf.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 3  Im Schützenhaus ══════════════════════════════════════ -->
+<section class="abschnitt" id="schuetzenhaus" aria-labelledby="haus-titel">
+  <div class="rahmen">
+    <div class="abend-kopf">
+      <div>
+        <div class="schild"><b>3</b><span>Datenschutz und Betrieb</span></div>
+        <h2 id="haus-titel">Bleibt im Schützenhaus.</h2>
+      </div>
+      <p>
+        Die Daten Ihrer Mitglieder liegen auf einem kleinen PC im Verein. Für den Abend am Stand braucht es kein Internet.
+        Fällt die Leitung aus, schießt der Verein trotzdem.
+      </p>
+    </div>
+
+    <div class="haus-bild" role="img" aria-label="Schaubild: Im Schützenhaus steht ein Mini-PC mit StandLotse. Daran hängen Tablet am Stand, PC im Büro, Kartenleser und Steckdosenleisten. Eine Cloud gibt es nicht. Nur das optionale Backup geht verschlüsselt außer Haus, E-Mails kommen über denselben Weg.">
+      <div class="haus" aria-hidden="true">
+        <span class="haus-name">Schützenhaus</span>
+        <div class="haus-mitte"><div class="geraet server"><b>Mini-PC</b>StandLotse · Datenbank</div></div>
+        <div class="geraete">
+          <div class="geraet"><b>Tablet</b>am Stand</div>
+          <div class="geraet"><b>PC</b>im Büro</div>
+          <div class="geraet"><b>Karten&shy;leser</b>RFID, optional</div>
+          <div class="geraet"><b>Steckdosen</b>Stände schalten</div>
         </div>
       </div>
-      <div class="solution-step">
-        <div class="step-number">3</div>
-        <div>
-          <h3>Die Kladde führt sich selbst</h3>
-          <p>Jede Standbelegung wird automatisch dokumentiert — lesbar, vollständig und in der Datenbank gegen Ändern und Löschen geschützt. Der Nachweis der Schießaktivität für den Verband entsteht ohne Papierkram, ohne Nacharbeit – und für jedes Mitglied der Bedürfnisnachweis als PDF auf Knopfdruck. Beim Beenden kann der Schütze sein Ergebnis melden – freiwillig, es steht dann wie früher auf Papier in der Kladde.</p>
-        </div>
+      <div class="draussen" aria-hidden="true">
+        <div class="wolke"><s>Cloud</s><span>gibt's nicht</span></div>
+        <div class="leitung">nur optional, nur verschlüsselt →</div>
+        <div class="geraet"><b>Backup außer Haus</b>z.&nbsp;B. Microsoft 365 des Vereins. Der Anbieter sieht nur unlesbare Daten.</div>
+        <div class="geraet"><b>E-Mail</b>Nachtbericht, Kladde-Auszug, Meldungen an den Standwart</div>
       </div>
-      <div class="solution-step">
-        <div class="step-number">4</div>
-        <div>
-          <h3>Alles bleibt im Verein</h3>
-          <p>Die Software läuft auf einem kleinen PC in Ihrem Vereinsnetzwerk. Für den laufenden Betrieb braucht es kein Internet. Updates kommen wahlweise per USB-Stick; Internet braucht nur der optionale Backup-Container: für das nächtlich verschlüsselte Backup außer Haus und für E-Mails des Vereins – die App selbst bleibt offline.</p>
-        </div>
-      </div>
+    </div>
+
+    <div class="fakten">
+      <div><strong>0</strong><p>Mitgliederdaten auf fremden Servern. Den Backup-Schlüssel hat nur der Vorstand.</p></div>
+      <div><strong>24&nbsp;Mon.</strong><p>bleibt die Kladde vollständig, so wie es der Verband für den Nachweis verlangt.</p></div>
+      <div><strong>1&nbsp;Stick</strong><p>richtet StandLotse ein, spielt Updates ein und holt nach einem Defekt das letzte Backup zurück.</p></div>
+      <div><strong>24/7</strong><p>Dauerbetrieb ohne täglichen Neustart. Stürzt ein Dienst ab, startet er von selbst neu.</p></div>
+    </div>
+
+    <div class="nicht">
+      <h3>Was StandLotse nicht sein will.</h3>
+      <ul>
+        <li><b>Keine Mitgliederverwaltung.</b> Die Liste aus der Verbandsverwaltung wird als Excel oder CSV eingelesen. Namen werden dabei nie überschrieben.</li>
+        <li><b>Keine Turnierverwaltung.</b> Ein Ergebnis kann der Schütze freiwillig melden. Es steht dann in der Kladde wie früher auf Papier.</li>
+        <li><b>Kein Chat, keine Online-Buchung.</b> StandLotse kümmert sich um den Abend am Stand, also Belegung, Kladde, Aufsicht, Jugendschutz und Kasse.</li>
+        <li><b>Kein Anbieter dazwischen.</b> Niemand kann den Zugang sperren oder den Betrieb einstellen. Hardware und Daten gehören dem Verein.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     3a. EINBLICK – Bildschirmfotos aus der Demo
-════════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="einblick">
-  <div class="container">
-    <span class="section-label">Einblick</span>
-    <h2>So sieht StandLotse aus.</h2>
-    <p class="lead">
-      Bildschirmfotos aus einer Demo-Instanz mit erfundenen Schützen und zwei Jahren erfundenem Vereinsbetrieb.
-      Ein Klick auf ein Bild öffnet es groß.
-    </p>
-    <div class="shots-grid">
-      <figure class="shot">
-        <a href="bilder/dashboard-bedienhilfe.webp"><img src="bilder/dashboard-bedienhilfe.webp" alt="Dashboard mit eingeschalteter Bedienhilfe: Schaltflächen „Ein Schütze möchte schießen“, „Ein Schütze ist fertig“, Leihgeräte, Verkauf, Standwechsel und weitere" loading="lazy" width="1600" height="1112" /></a>
-        <figcaption><strong>Bedienhilfe.</strong> Große Schaltflächen für alles, was am Stand passiert – auch für Aufsichten, die nur selten Dienst haben.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/belegen-jugend.webp"><img src="bilder/belegen-jugend.webp" alt="Schritt „Alter und Aufsicht“: Hinweis, dass die Schützin 13 Jahre alt ist, und die Frage nach einer geeigneten Person für die Obhut" loading="lazy" width="1600" height="637" /></a>
-        <figcaption><strong>Jugendschutz beim Belegen.</strong> Ist der Schütze minderjährig, fragt die App nach der Obhut durch eine geeignete Person – zusätzlich zur Standaufsicht.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/belegen-zusammenfassung.webp"><img src="bilder/belegen-zusammenfassung.webp" alt="Schritt „Stimmt das so?“: noch zu kassieren 1,50 € Standgebühr, darunter Stand, Waffe und Aufsicht" loading="lazy" width="1600" height="1112" /></a>
-        <figcaption><strong>Erst prüfen, dann speichern.</strong> Am Ende steht alles in ganzen Sätzen da, inklusive dem, was noch zu kassieren ist.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/dashboard-staende.webp"><img src="bilder/dashboard-staende.webp" alt="Standübersicht mit belegten und freien Ständen der 10-m-Anlage" loading="lazy" width="1600" height="1112" /></a>
-        <figcaption><strong>Alle Stände im Blick.</strong> Wer schießt wo, seit wann, mit Pauschale oder bezahlter Standgebühr.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/kladde.webp"><img src="bilder/kladde.webp" alt="Schießkladde mit Schnellfiltern und laufenden Belegungen" loading="lazy" width="1600" height="1112" /></a>
-        <figcaption><strong>Schießkladde.</strong> Führt sich selbst. Laufende Belegungen stehen grau oben, Schnellfilter wie „Dieses Jahr“ oder „Mitglieder mit mind. x Einträgen“, Export als Excel und PDF.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/beduerfnisnachweis.webp"><img src="bilder/beduerfnisnachweis.webp" alt="Erste Seite des PDFs „Nachweis der Schießaktivität“ mit Zusammenfassung je Waffenkategorie und Terminliste" loading="lazy" width="1600" height="1176" /></a>
-        <figcaption><strong>Bedürfnisnachweis je Mitglied.</strong> PDF auf Knopfdruck: Termine je Waffenkategorie in 12 und 24 Monaten, Leihwaffen gekennzeichnet. Bewertet wird nichts – das macht die Behörde.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/kassenbuch.webp"><img src="bilder/kassenbuch.webp" alt="Kassenbuch mit Summen je Abend und je Position für das laufende Jahr" loading="lazy" width="1600" height="1112" /></a>
-        <figcaption><strong>Kassenbuch.</strong> Standgebühr und Munition bar am Stand, unveränderlich gebucht, mit Export für die Kassenführung.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="bilder/statistik.webp"><img src="bilder/statistik.webp" alt="Statistik mit Kennzahlen und Balkendiagramm „Schützen pro Trainingstag“" loading="lazy" width="1600" height="1112" /></a>
-        <figcaption><strong>Statistik.</strong> Schützen pro Trainingstag, Standauslastung und Stoßzeiten.</figcaption>
-      </figure>
+<!-- ═══ 4  Register ═════════════════════════════════════════════ -->
+<section class="abschnitt register-bereich" id="register" aria-labelledby="register-titel">
+  <div class="rahmen">
+    <div class="abend-kopf">
+      <div>
+        <div class="schild"><b>4</b><span>Alle Funktionen</span></div>
+        <h2 id="register-titel">Register.</h2>
+      </div>
+      <p>Von A wie Ausnahmegenehmigung bis Z wie Zuschaueranzeige: alles, was dazugehört, zum Nachschlagen.</p>
     </div>
-    <p class="shots-note">Lieber selbst ausprobieren? Eine echte Demo im Browser gibt es auf Anfrage.</p>
-  </div>
-</section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     4. DIFFERENZIERUNG
-════════════════════════════════════════════════════════════ -->
-<section class="section" id="vergleich">
-  <div class="container">
-    <span class="section-label">Der Unterschied</span>
-    <h2>Es gibt andere Lösungen.<br/>Was macht StandLotse anders?</h2>
-    <p class="lead">
-      Es gibt andere Software für Schützenvereine. Die meisten Lösungen laufen in der Cloud und bündeln vieles:
-      Mitgliederverwaltung, Turnierverwaltung, Chat, Buchungen.
-      StandLotse konzentriert sich auf den Abend am Stand — Belegung, Kladde, Aufsicht, Jugendschutz und Kasse —
-      und läuft lokal im Verein.
-    </p>
-    <div class="compare-scroll">
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th></th>
-          <th class="col-other">Typische Cloud-Lösung</th>
-          <th class="col-sk">StandLotse</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Datenspeicherung</td>
-          <td class="col-other-val">Auf fremden Servern</td>
-          <td class="col-sk-val">Nur bei Ihnen im Verein</td>
-        </tr>
-        <tr>
-          <td>Internetverbindung nötig?</td>
-          <td class="col-other-val"><span class="check-no">Ja</span> — fällt Internet aus, geht nichts</td>
-          <td class="col-sk-val"><span class="check-yes">Nein</span> — nur Vereinsnetz nötig, kein Internet im Betrieb</td>
-        </tr>
-        <tr>
-          <td>Wer sieht Ihre Daten?</td>
-          <td class="col-other-val">Anbieter, ggf. Dritte</td>
-          <td class="col-sk-val">Nur Ihr Verein</td>
-        </tr>
-        <tr>
-          <td>Live-Standbelegung</td>
-          <td class="col-other-val">Meist nur Buchung, keine Realzeit</td>
-          <td class="col-sk-val">Echtzeit — was wirklich passiert</td>
-        </tr>
-        <tr>
-          <td>Kosten</td>
-          <td class="col-other-val">Meist monatliches Abo</td>
-          <td class="col-sk-val">Kein Pflichtabo</td>
-        </tr>
-        <tr>
-          <td>Einrichtung</td>
-          <td class="col-other-val">Schulungen, Konfiguration, Support</td>
-          <td class="col-sk-val">Anschließen und starten</td>
-        </tr>
-        <tr>
-          <td>Fokus</td>
-          <td class="col-other-val">Full-Suite: Mitglieder, Turniere, Chat, Buchungen</td>
-          <td class="col-sk-val">Der Standbetrieb: Belegung, Kladde, Aufsicht, Jugendschutz, Kasse</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="register">
+      <div class="gruppe"><span class="buchstabe">A</span>
+      <dl>
+        <div class="eintrag"><dt>Aufsicht allein</dt><dd>Die Standaufsicht darf allein schießen. Dann ist der Bereich für alle anderen gesperrt.</dd></div>
+        <div class="eintrag"><dt>Aufsicht zentral</dt><dd>Wahlweise eine Aufsicht je Bereich oder mehrere Aufsichten für die ganze Anlage, ausgewählt aus den bestellten Standaufsichten.</dd></div>
+        <div class="eintrag"><dt>Ausnahmegenehmigung</dt><dd>Liegt eine Genehmigung der Behörde vor, hinterlegt der Vorstand sie im Profil. Unter dem Mindestalter geht das Belegen nur damit.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">B</span>
+      <dl>
+        <div class="eintrag"><dt>Backup</dt><dd>Täglich lokal, optional verschlüsselt außer Haus, nur bei Änderungen, mit wöchentlichem Wiederherstellungstest.</dd></div>
+        <div class="eintrag"><dt>Bedienhilfe</dt><dd>Geführte Abläufe für Schießen, Fertig, Standwechsel, Leihgeräte, Verkauf und Feierabend. Gespeichert wird erst nach der Zusammenfassung.</dd></div>
+        <div class="eintrag"><dt>Bedürfnisnachweis</dt><dd>PDF je Mitglied zum Stichtag, Termine je Waffenkategorie in 12 und 24 Monaten.</dd></div>
+        <div class="eintrag"><dt>Betreuer</dt><dd>Wer erlaubnispflichtige Waffen nicht allein schießen darf, belegt mit Betreuer. Wer allein darf, bestätigt der Vorstand.</dd></div>
+        <div class="eintrag"><dt>Betriebshandbuch</dt><dd>Zum Ausdrucken: „Was tun, wenn …“, Vertretung, Jahreskalender und Papiervorlagen für den Notbetrieb.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">D</span>
+      <dl>
+        <div class="eintrag"><dt>Demo-Instanz</dt><dd>Zwei Jahre erfundener Vereinsbetrieb samt Kasse, bei der Installation wählbar, getrennt von der echten Kladde.</dd></div>
+        <div class="eintrag"><dt>Defekt melden</dt><dd>Die Aufsicht meldet einen defekten Stand mit einem Tipp, auf Wunsch per E-Mail an den Standwart. Außer Betrieb nehmen dürfen nur Vorstand und Admin.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">E</span>
+      <dl>
+        <div class="eintrag"><dt>Einstellungen mitnehmen</dt><dd>Stände, Waffen, Rollen, Preise und Leihgeräte als eine Datei in eine neue Installation übernehmen, ohne Personendaten.</dd></div>
+        <div class="eintrag"><dt>Ergebnis</dt><dd>Beim Beenden freiwillig, als eigene Spalte in Kladde, Excel und PDF.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">J</span>
+      <dl>
+        <div class="eintrag"><dt>Joule-Grenze</dt><dd>Je Bereich aus der Standzulassung, mit Richtwerten für gängige Kaliber. Die App zeigt, wo ein Kaliber geschossen werden darf.</dd></div>
+        <div class="eintrag"><dt>Jugend</dt><dd>Mindestalter und Obhut nach § 27 WaffG und Verwaltungsvorschrift, Einwilligung der Eltern bei Gästen, eigene Jugendpreise.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">K</span>
+      <dl>
+        <div class="eintrag"><dt>Karte</dt><dd>RFID-Karten, optional. Schützen melden sich selbst an, Standaufsichten melden sich an freigeschalteten Geräten statt mit Passwort an.</dd></div>
+        <div class="eintrag"><dt>Kasse</dt><dd>Sofort bar am Stand, Standgebühr nie doppelt, Munition nur ab 18. Dazu ein unveränderliches Kassenbuch, 10 Jahre aufbewahrt.</dd></div>
+        <div class="eintrag"><dt>Kladde als PDF</dt><dd>Jede Nacht ein PDF je Schießtag im SharePoint, mit Vereinsdaten und Logo. Nach 24 Monaten löscht StandLotse sie selbst.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">L</span>
+      <dl>
+        <div class="eintrag"><dt>Leihgeräte</dt><dd>Vereinswaffen, Gehörschutz und Brillen. Ausgabe per Barcode oder QR-Code, Altersprüfung bei Leihwaffen. Was nicht zurückkam, zeigt die App beim nächsten Belegen.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">M</span>
+      <dl>
+        <div class="eintrag"><dt>Mitgliederliste</dt><dd>Aus der Verbandsverwaltung einlesen, mit Vorschau. Für den Notbetrieb gibt es eine vertrauliche Liste zum Ausdrucken.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">Ö</span>
+      <dl>
+        <div class="eintrag"><dt>Öffnungszeiten</dt><dd>Je Bereich. Die Aufsicht öffnet und schließt, ein geschlossener Bereich wird nicht belegt.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">P</span>
+      <dl>
+        <div class="eintrag"><dt>Papierstände</dt><dd>Elektronische und klassische Stände nebeneinander, getrennt gezählt.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">S</span>
+      <dl>
+        <div class="eintrag"><dt>Schäden</dt><dd>Schaden am Stand erfassen, auf Wunsch mit Buchung in die Kasse.</dd></div>
+        <div class="eintrag"><dt>Standaufsichten</dt><dd>Wer an welchem Tag von wann bis wann Dienst hatte, mit Stunden je Person und Excel-Export.</dd></div>
+        <div class="eintrag"><dt>Standpauschale</dt><dd>Jahrespauschale mit Ablaufdatum. Bis dahin kassiert die Aufsicht keine Standgebühr.</dd></div>
+        <div class="eintrag"><dt>Steckdosen</dt><dd>Stände über Netzwerk-Steckdosenleisten schalten. Ohne Hardware sind die Schalter ausgeblendet.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">U</span>
+      <dl>
+        <div class="eintrag"><dt>Übungsmodus</dt><dd>Alles ausprobieren, deutlich gekennzeichnet, ohne Eintrag in die Kladde.</dd></div>
+        <div class="eintrag"><dt>Update vom Stick</dt><dd>Nur gültig signierte Pakete. Vorher sichert das Update App und Datenbank, scheitert es, läuft die alte Version weiter.</dd></div>
+      </dl></div>
+      <div class="gruppe"><span class="buchstabe">Z</span>
+      <dl>
+        <div class="eintrag"><dt>Zugänge</dt><dd>Ablaufende Zugänge für Backup und E-Mail zeigt die App rechtzeitig an und lässt sie verschlüsselt erneuern.</dd></div>
+        <div class="eintrag"><dt>Zuschaueranzeige</dt><dd>Große Anzeige für Wartende: „6/10 Ständen belegt“ je Bereich, ohne Namen, mit der aktuellen Standaufsicht.</dd></div>
+      </dl></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     5. FUNKTIONEN
-════════════════════════════════════════════════════════════ -->
-<section class="section section-alt" id="produkt">
-  <div class="container-narrow">
-    <span class="section-label">Funktionen</span>
-    <h2>Was alles dazugehört.</h2>
-    <div class="box-extras">
-      <div class="box-extra">
-        <div class="box-extra-title">Bedürfnisnachweis auf Knopfdruck</div>
-        <p>Für jedes Mitglied ein PDF „Nachweis der Schießaktivität“ zu einem Stichtag: je Waffenkategorie die Termine der letzten 12 und 24 Monate, Monate und Quartale mit Termin und die Liste aller Termine. Termine nur mit Leihwaffe sind gekennzeichnet. Der Nachweis nennt Zahlen und bewertet nichts – das Urteil trifft die Behörde.</p>
+<!-- ═══ 5  Kontakt ══════════════════════════════════════════════ -->
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+  <div class="rahmen">
+    <div>
+      <div class="schild"><b>5</b><span>Kontakt</span></div>
+      <h2 id="kontakt-titel">Interesse? Schreiben Sie mir.</h2>
+    </div>
+    <div>
+      <p>Ich zeige Ihnen StandLotse in einer echten Demo mit erfundenen Vereinsdaten, online oder bei Ihnen im Verein.
+        Was Ihr Verein braucht und was Einrichtung und Betreuung kosten, besprechen wir persönlich.</p>
+      <div class="knoepfe">
+        <a href="mailto:martin.lang@hassia-fuerth.de?subject=StandLotse%20%E2%80%93%20Demo%20anfragen" class="knopf">Demo anfragen <span class="pfeil" aria-hidden="true">→</span></a>
+        <a href="mailto:martin.lang@hassia-fuerth.de?subject=StandLotse%20%E2%80%93%20Frage" class="knopf hohl">Frage stellen</a>
       </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Schießkladde auswerten</div>
-        <p>Schnellfilter „Dieses Jahr“, „Letztes Jahr“ und „Nur erlaubnispflichtige Waffen“, dazu „Mitglieder mit mind. x Einträgen“. Mit „Jeder Schütze einmal“ steht jeder Schütze nur einmal in der Liste, mit Zahl der Schießtage, erstem und letztem Tag – so ist die Frage nach den aktiven Schützen schnell beantwortet. Excel, PDF und der Auszug per E-Mail übernehmen den Filter. Laufende Belegungen stehen grau oben in der Kladde, damit die Aufsicht sieht, was nach dem Beenden eingetragen wird.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Tablet als Anzeige</div>
-        <p>Jedes Tablet oder PC im WLAN zeigt die Standübersicht — ohne App-Installation. PC im Büro und Tablet am Stand arbeiten gleichzeitig: Was am einen Gerät belegt wird, sieht das andere nach spätestens 10 Sekunden, und wer denselben Stand im selben Moment belegt, bekommt eine verständliche Meldung.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">RFID-Karten optional</div>
-        <p>Schützen können sich per Karte selbst anmelden. Kein Eingriff der Aufsicht nötig. Bestellte Standaufsichten melden sich an freigeschalteten Geräten mit ihrer Karte statt mit Passwort an; nach einer Pause sperrt sich das Tablet und zeigt nur noch die Standübersicht – wer fertig ist, beendet sein Training trotzdem mit der Karte.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Backups – auch außer Haus</div>
-        <p>Täglich lokal gesichert. Optional zusätzlich verschlüsselt außer Haus, z.&nbsp;B. ins Microsoft&nbsp;365 des Vereins – nur bei Änderungen, mit wöchentlichem Wiederherstellungstest. Jede Nacht um 00:05 Uhr eine kurze E-Mail, ob alles geklappt hat (auf Wunsch nur bei Fehlern); geprüft wird auch, ob die App läuft und genug Speicherplatz frei ist. Den Schlüssel hat nur der Vorstand.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Leihgeräte-Verwaltung</div>
-        <p>Vereinseigene Waffen, Gehörschutz und Schutzbrillen einfach verwalten, den Bestand per Excel-Vorlage einlesen — Verleih und Rückgabe werden dokumentiert, der aktuelle Verbleib ist jederzeit sichtbar. Geliehene Waffen stehen unveränderlich im Kladde-Eintrag (auch in Excel und PDF); Fehlbuchungen lassen sich kurz nach der Ausgabe stornieren, ohne dass etwas verloren geht. Geräte tauschen in einem Schritt, Barcode oder QR-Code am Gerät scannen, und bei Leihwaffen prüft die App das Alter nach § 27 WaffG – mit Geburtsdatum automatisch, sonst bestätigt die Aufsicht die Altersgruppe; Gäste bekommen eine Leihwaffe nur mit Geburtsdatum. Was beim letzten Mal nicht zurückkam, zeigt die App beim nächsten Belegen an.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Rollenverwaltung</div>
-        <p>Vorstand, Standaufsicht, Betrachter — jede Rolle sieht und darf nur, was sie soll. Der Vorstand vergibt die Rechte selbst, ohne IT-Kenntnisse, und bestellt, wer Standaufsicht machen darf. Defekt und Wartung meldet die Aufsicht selbst; einen Stand außer Betrieb nehmen dürfen nur Vorstand und Admin.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Statistiken &amp; Export</div>
-        <p>Auslastung pro Stand, meistgenutzte Zeiten, aktive Schützen, Lang- und Kurzwaffen — als Übersicht in der App. Die Schießkladde lässt sich zusätzlich als Excel-Datei exportieren – gesperrte Einträge mit Sperrvermerk. Jede Suche in der Kladde gibt es auch als PDF mit Zusammenfassung, zum Herunterladen oder direkt per E-Mail, etwa an die Behörde.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Kladde als PDF</div>
-        <p>Jede Nacht ein PDF pro Schießtag, ordentlich nach Jahr und Monat abgelegt im SharePoint des Vereins — lesbar auch ohne die App, gesperrte Einträge sichtbar mit Grund, mit Vereinsdaten und Logo im Kopf. Auf Wunsch kommt das PDF des Vortags morgens per E-Mail an den Vorstand. Nach 24 Monaten löscht StandLotse die PDFs selbst. Das Kassenbuch landet ebenso täglich als PDF daneben (ohne Käufer, 10 Jahre aufbewahrt).</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Standbetrieb im Blick</div>
-        <p>Für Zuschauer und Wartende eine große, einfache Anzeige: „6/10 Ständen belegt“ je Bereich – ohne Namen der Schützen, dazu wer gerade Standaufsicht hat. Elektronische und Papierstände nebeneinander, und jeder defekte Stand ist mit einem Tipp gemeldet, auf Wunsch mit E-Mail an den Standwart.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Jugend am Stand</div>
-        <p>Für Kinder und Jugendliche fragt die App beim Belegen nach § 27 WaffG: Mindestalter und Obhut je Waffe und Alter nach Gesetz und Verwaltungsvorschrift (Luftdruck und Armbrust ab 12, Kleinkaliber und Flinte ab 14; Obhut durch eine geeignete Person, z.&nbsp;B. mit Jugendbasislizenz, zusätzlich zur Standaufsicht), bei Gästen die Einwilligung der Eltern. Liegt eine Ausnahmegenehmigung der Behörde vor, hinterlegt der Vorstand die Angaben im Profil – unter dem Mindestalter gibt es das Belegen nur damit. In der Kladde steht nur, was bestätigt wurde – ohne Namen.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Welcher Stand passt?</div>
-        <p>Joule-Grenze je Bereich aus der Standzulassung und Richtwerte für gängige Kaliber: Die Aufsicht sieht mit einem Tipp, wo ein Kaliber geschossen werden darf, und beim Belegen warnt die App vor zu starker Munition.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Öffnungszeiten und Aufsicht</div>
-        <p>Je Bereich Öffnungszeiten festlegen; die Aufsicht öffnet und schließt in der Standübersicht, geschlossen wird nicht belegt, und „Schließen“ schaltet freie Stände aus. Die Standaufsicht darf allein schießen – dann ist der Bereich für alle anderen gesperrt. Der Vorstand bestätigt im Profil den sicheren Umgang mit Waffen und, wer mit erlaubnispflichtigen Waffen ohne Betreuer schießen darf – alle anderen belegen mit Betreuer.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Kasse am Stand</div>
-        <p>Standgebühr, Munition und Diabolos kassiert die Aufsicht direkt beim Schützen, mit der Bedienhilfe gleich beim Belegen. Munition gibt es nur ab 18 und nur für Schützen auf einem Stand; was nicht zum Stand passt, fragt die App nach, und die Standgebühr wird nie doppelt kassiert. Kassiert wird sofort bar; was offen bleibt, steht als „Nicht bezahlt“ im Kassenbuch. Mitglieder mit Standpauschale zahlen bis zum Ablaufdatum nichts, für Kinder und Jugendliche gibt es eigene Preise (Mitglied und Gast getrennt). Ein unveränderliches Kassenbuch mit Export für die Schatzmeisterin, ganz ohne Kassensystem.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Demo zum Ausprobieren</div>
-        <p>Eine eigene Demo-Instanz mit zwei Jahren erfundenem Vereinsbetrieb samt Kasse – direkt bei der Installation wählbar, zum Zeigen im Vorstand und zum Üben, getrennt von der echten Kladde. Eine laufende Demo zum Ausprobieren im Browser gibt es auf Anfrage.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Mitgliederliste übernehmen</div>
-        <p>Die Mitgliederliste aus der Verbandsverwaltung als Excel- oder CSV-Datei einlesen: Vorschau, neue Mitglieder anlegen, Änderungen bestätigen – Namen werden nie überschrieben.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Einstellungen mitnehmen</div>
-        <p>Stände, Standtypen, Waffen, Rollen, Preisliste und Leihgeräte-Katalog als eine Datei sichern und in eine neue Installation übernehmen – ohne Schützen, Kladde, Kasse und Passwörter.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Notfall-Stick</div>
-        <p>Ein USB-Stick richtet StandLotse auf einem neuen Rechner ein – auf Wunsch ganz automatisch, ohne einen einzigen Befehl – und holt bei einem Defekt das letzte Backup zurück, Schritt für Schritt geführt. Ablaufende Zugänge (GitHub, SharePoint, E-Mail) zeigt die App rechtzeitig an und lässt sie verschlüsselt erneuern.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Update vom USB-Stick</div>
-        <p>Neue Version auf einen Stick legen, einstecken und in den Einstellungen „Stick prüfen“ – eingespielt wird nur ein gültig signiertes Paket, vorher sichert das Update App und Datenbank. Scheitert es, läuft die bisherige Version mit allen Daten weiter.</p>
-      </div>
-      <div class="box-extra">
-        <div class="box-extra-title">Betriebshandbuch &amp; Notbetrieb</div>
-        <p>Zum Ausdrucken aus der Hilfe: „Was tun, wenn …“, Vertretung, Jahreskalender, Papier-Vorlagen für Kladde und Kasse und eine vertrauliche Mitgliederliste (Pauschale, ohne Betreuer, Aufsicht), mit denen die Aufsicht weitermacht, falls der Server einmal ausfällt. Danach werden die Blätter gekennzeichnet in die App übertragen – eine zweite Person bestätigt mit dem Papier.</p>
-      </div>
+      <p class="klein-text">Antwort meist innerhalb von 1–2 Werktagen. Kein Verkaufsgespräch, wenn Sie keins wollen.</p>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     6. VERTRAUEN
-════════════════════════════════════════════════════════════ -->
-<section class="section" id="vertrauen">
-  <div class="container">
-    <span class="section-label">Sicherheit &amp; Verlässlichkeit</span>
-    <h2>Ihre Daten gehören Ihnen.<br/>Und nur Ihnen.</h2>
-    <p class="lead">
-      Als Verein tragen Sie Verantwortung für die Daten Ihrer Mitglieder.
-      StandLotse wurde so gebaut, dass Sie diese Verantwortung vollständig behalten.
-    </p>
-    <div class="trust-grid">
-      <div class="trust-card">
-        <div class="trust-icon">🔒</div>
-        <h3>Betrieb ohne Cloud</h3>
-        <p>Alle Daten liegen auf der Hardware in Ihrem Verein. Das optionale Backup außer Haus ist vorher verschlüsselt – der Speicheranbieter sieht nur unlesbare Daten, den Schlüssel hat nur der Vorstand. Die optionalen Kladde-PDFs liegen lesbar im SharePoint des Vereins, geschützt über dessen Zugriffsrechte.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">📡</div>
-        <h3>Kein Internet im Betrieb</h3>
-        <p>Die Software läuft im Vereinsnetzwerk — ohne Internetverbindung. Updates gehen auch per USB-Stick; nur der optionale Backup-Container braucht kurz eine Verbindung – für das Backup außer Haus und für E-Mails.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">📜</div>
-        <h3>Schießkladde mit klarer Frist</h3>
-        <p>Die Kladde wird automatisch geführt, ist lesbar und in der Datenbank gegen Ändern und Löschen geschützt. Ein Tippfehler wird berichtigt, nicht überschrieben: Der alte Wert bleibt mit Person, Zeitpunkt und Grund im Verlauf sichtbar. Einträge bleiben 24 Monate vollständig erhalten (Nachweis der Schießaktivität), dazu ein einstellbarer Puffer von bis zu 6 Monaten; danach entfernt die App die Namen automatisch.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">🕐</div>
-        <h3>Kein Zwangs-Abo</h3>
-        <p>Die Software läuft auch ohne laufendes Abo. Wer Updates möchte, bucht die Update-Pflege dazu — wer keine braucht, zahlt nichts.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">🛡️</div>
-        <h3>DSGVO-konform</h3>
-        <p>Weil die Daten den Verein nicht verlassen, ist DSGVO-Konformität bauartbedingt einfach zu gewährleisten.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">🔧</div>
-        <h3>Keine Abhängigkeit</h3>
-        <p>Eigene Hardware, eigene Daten. Kein Anbieter kann den Zugang sperren oder den Betrieb einstellen.</p>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
-<!-- ═══════════════════════════════════════════════════════════
-     8. FINALER CTA
-════════════════════════════════════════════════════════════ -->
-<section class="final-cta" id="demo">
-  <div class="container-narrow">
-    <h2>Interesse? Melden Sie sich gern bei mir.</h2>
-    <p class="lead">
-      Ich zeige Ihnen StandLotse in einer echten Demo mit erfundenen Vereinsdaten – online oder bei Ihnen im Verein.
-      Was Ihr Verein braucht und was Einrichtung und Betreuung kosten, besprechen wir persönlich.
-    </p>
-    <div class="final-actions">
-      <a href="mailto:martin.lang@hassia-fuerth.de?subject=StandLotse%20%E2%80%93%20Demo%20anfragen" class="btn btn-primary btn-lg">Demo anfragen</a>
-      <a href="mailto:martin.lang@hassia-fuerth.de?subject=StandLotse%20%E2%80%93%20Frage" class="btn btn-outline btn-lg">Frage stellen</a>
-    </div>
-    <p style="margin-top:1.5rem; font-size:0.9rem; color:rgba(255,255,255,.6);">
-      Antwort meist innerhalb von 1–2 Werktagen. Kein Verkaufsgespräch, wenn Sie keins wollen.
-    </p>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-  <p style="font-size:1rem; font-weight:700; color:rgba(255,255,255,.85); margin-bottom:0.75rem;">StandLotse</p>
-  <p>Ein Projekt für Schützenvereine in Deutschland.</p>
-  <p><a href="mailto:martin.lang@hassia-fuerth.de">martin.lang@hassia-fuerth.de</a></p>
-  <hr class="footer-divider" />
-  <p>Kein kommerzielles Massenprodukt · Entwickelt mit Verständnis für Vereinsalltag</p>
-  <p><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a></p>
+  <div class="rahmen">
+    <span class="marke">StandLotse</span>
+    <span>Ein Projekt für Schützenvereine in Deutschland · <a href="mailto:martin.lang@hassia-fuerth.de">martin.lang@hassia-fuerth.de</a></span>
+    <span><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a></span>
+  </div>
 </footer>
 
 </body>
