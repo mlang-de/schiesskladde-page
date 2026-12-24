@@ -73,7 +73,7 @@
     .aufmacher-bild img { border-radius: 10px; box-shadow: 0 0 0 1px var(--linie); border: 0; }
 
     /* Film: wird erst beim Abspielen geladen (preload="none") */
-    .film-video { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--spiegel); }
+    .film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; box-shadow: 0 0 0 1px var(--linie); background: var(--weiss); }
 
     /* Abschnitte */
     .abschnitt { padding: 96px 0; border-top: 1px solid var(--linie); }
@@ -214,7 +214,7 @@
       <h2 id="film-titel">StandLotse in einer Minute</h2>
       <p>Erst der Abend der Standaufsicht, dann der Montag des Vorstands. Der Film zeigt die echte App mit erfundenen Daten.</p>
     </div>
-    <video class="film-video" controls preload="none" playsinline poster="film/standlotse-poster.jpg" width="1920" height="1080">
+    <video class="film-video" controls preload="none" playsinline poster="film/standlotse-poster.jpg" width="1280" height="720">
       <source src="film/standlotse-werbespot.mp4" type="video/mp4" />
       Ihr Browser kann das Video nicht abspielen. <a href="film/standlotse-werbespot.mp4">Video herunterladen (MP4)</a>.
     </video>
