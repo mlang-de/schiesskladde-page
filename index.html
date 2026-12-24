@@ -72,6 +72,9 @@
     .aufmacher .knopf { margin-right: 18px; }
     .aufmacher-bild img { border-radius: 10px; box-shadow: 0 0 0 1px var(--linie); border: 0; }
 
+    /* Film: wird erst beim Abspielen geladen (preload="none") */
+    .film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; box-shadow: 0 0 0 1px var(--linie); background: var(--weiss); }
+
     /* Abschnitte */
     .abschnitt { padding: 96px 0; border-top: 1px solid var(--linie); }
     .abschnitt-kopf { max-width: 40em; margin-bottom: 56px; }
@@ -205,6 +208,19 @@
   </div>
 </section>
 
+<section class="abschnitt film" id="film" aria-labelledby="film-titel">
+  <div class="rahmen">
+    <div class="abschnitt-kopf">
+      <h2 id="film-titel">StandLotse kurz erklärt</h2>
+      <p>Erst der Abend der Standaufsicht, dann der Montag des Vorstands. Der Film zeigt die echte App mit erfundenen Daten.</p>
+    </div>
+    <video class="film-video" controls preload="none" playsinline poster="film/standlotse-poster.jpg" width="1280" height="720">
+      <source src="film/standlotse-werbespot.mp4" type="video/mp4" />
+      Ihr Browser kann das Video nicht abspielen. <a href="film/standlotse-werbespot.mp4">Video herunterladen (MP4)</a>.
+    </video>
+  </div>
+</section>
+
 <section class="abschnitt" id="abend" aria-labelledby="abend-titel">
   <div class="rahmen">
     <div class="abschnitt-kopf">
@@ -215,7 +231,7 @@
 
     <ol class="abend">
       <li>
-        <time>18:45</time>
+        <time>18:02</time>
         <div>
           <h3>Aufsicht übernehmen</h3>
           <p>Karte ans Lesegerät, schon ist die Aufsicht angemeldet, ohne Passwort. Mit eingeschalteter Bedienhilfe stehen
@@ -231,7 +247,7 @@
         </figure>
       </li>
       <li>
-        <time>19:20</time>
+        <time>18:25</time>
         <div>
           <h3>Yvonne ist 13 und möchte Luftgewehr schießen</h3>
           <p>Bei Minderjährigen fragt StandLotse nach § 27 WaffG: Ist sie alt genug für diese Waffe, und wer hat die Obhut,
@@ -247,7 +263,7 @@
         </figure>
       </li>
       <li>
-        <time>19:31</time>
+        <time>18:40</time>
         <div>
           <h3>Dieter kommt als Gast</h3>
           <p>Name tippen oder Karte auflegen, Bereich und Waffe wählen. Den nächsten freien Stand sucht StandLotse aus.
@@ -264,7 +280,7 @@
         </figure>
       </li>
       <li>
-        <time>20:40</time>
+        <time>19:30</time>
         <div>
           <h3>Alle Stände im Blick</h3>
           <p>Wer schießt wo, seit wann, mit Pauschale oder bezahlter Standgebühr. Wer über eine Stunde auf dem Stand steht,
@@ -273,7 +289,7 @@
         </div>
       </li>
       <li>
-        <time>21:50</time>
+        <time>20:55</time>
         <div>
           <h3>Feierabend</h3>
           <p>„Schießbetrieb beenden“ führt durch den Rundgang: wer noch schießt, welche Leihgeräte fehlen und die eigene Checkliste des Vereins.
