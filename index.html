@@ -16,8 +16,7 @@
       src: url('fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2'); }
 
     /* Weiß und Schwarz wie Scheibe und Standnummern, dazu die Statusfarben der App
-       (frei = Grün als einziger Akzent). Das eine auffällige Element ist die
-       Draufsicht auf die Stände im Aufmacher; alles andere bleibt ruhig. */
+       (frei = Grün als einziger Akzent). Im Aufmacher steht ein echtes Bild aus der App; alles andere bleibt ruhig. */
     :root {
       --weiss: #ffffff;
       --spiegel: #000000;
@@ -66,36 +65,12 @@
     .kopf .knopf { font-size: 16px; padding: 9px 18px; }
     .kopf .knopf:hover { text-decoration: none; }
 
-    /* Aufmacher mit Scheibe */
+    /* Aufmacher: Text oben, darunter ein echtes Bild aus der App */
     .aufmacher { padding: 64px 0 96px; }
-    .aufmacher .rahmen { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; align-items: center; }
-    .aufmacher h1 { margin-bottom: 26px; }
-    .aufmacher .einleitung { font-size: 22px; max-width: 30em; margin-bottom: 32px; }
+    .aufmacher-text { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: end; margin-bottom: 56px; }
+    .aufmacher .einleitung { font-size: 21px; margin-bottom: 28px; }
     .aufmacher .knopf { margin-right: 18px; }
-    /* Draufsicht auf den 10-m-Stand: oben der Kugelfang, unten die Standboxen mit Nummer */
-    .anlage { border: 1px solid var(--linie); margin-bottom: 18px; }
-    .anlage-kopf { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; font-size: 16px; font-weight: 700; flex-wrap: wrap; }
-    .kugelfang { height: 18px; background: repeating-linear-gradient(90deg, #4a4f4c 0 6px, #3d4240 6px 12px); }
-    .bahnen { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); height: 340px; }
-    .bahn { font: inherit; border: 0; border-left: 1px solid var(--linie); background: var(--weiss); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; color: inherit; position: relative; }
-    .bahn:first-child { border-left: 0; }
-    .bahn .box { display: flex; align-items: center; justify-content: center; height: 64px; border-top: 2px solid var(--spiegel); font-weight: 800; font-size: 22px; }
-    .bahn.belegt { background: #f4f5f4; }
-    .bahn.belegt .box { background: var(--spiegel); color: var(--weiss); }
-    .bahn.belegt::before { content: ""; position: absolute; left: 50%; bottom: 84px; width: 46%; max-width: 26px; aspect-ratio: 1; border-radius: 50%; background: var(--spiegel); transform: translateX(-50%); }
-    .bahn.frei .box { box-shadow: inset 0 -6px 0 var(--frei); }
-    .bahn.defekt { background: repeating-linear-gradient(135deg, #fff 0 8px, #eceeed 8px 16px); }
-    .bahn.defekt .box { color: var(--ring); text-decoration: line-through; }
-    .bahn:hover { background-color: #e7f4ec; }
-    .bahn[aria-pressed="true"] { outline: 3px solid var(--frei); outline-offset: -3px; z-index: 1; }
-    .bahn:focus-visible { outline: 3px solid var(--frei); outline-offset: -3px; }
-    .eintrag { border-top: 3px solid var(--spiegel); padding-top: 12px; min-height: 8.6em; }
-    .eintrag-kopf { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; color: var(--ring); margin-bottom: 4px; }
-    .eintrag-name { font-size: 24px; font-weight: 800; line-height: 1.2; }
-    .eintrag dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin-top: 8px; font-size: 17px; }
-    .eintrag dt { color: var(--ring); }
-    .eintrag .laeuft { color: var(--frei); font-weight: 700; }
-    .scheibe .hinweis { font-size: 15px; margin-top: 14px; }
+    .aufmacher-bild img { border-radius: 10px; box-shadow: 0 0 0 1px var(--linie); border: 0; }
 
     /* Abschnitte */
     .abschnitt { padding: 96px 0; border-top: 1px solid var(--linie); }
@@ -162,8 +137,7 @@
 
     @media (max-width: 1000px) {
       .kopf nav a:not(.knopf) { display: none; }
-      .aufmacher .rahmen, .nachweis, .verein, .kontakt .rahmen { grid-template-columns: 1fr; gap: 48px; }
-      .scheibe { max-width: 620px; }
+      .aufmacher-text, .nachweis, .verein, .kontakt .rahmen { grid-template-columns: 1fr; gap: 32px; }
       .abend > li { grid-template-columns: 96px minmax(0, 1fr); }
       .abend .bild { grid-column: 2; margin-top: 24px; }
       .werkzeuge > li { grid-template-columns: 1fr; gap: 20px; }
@@ -184,9 +158,6 @@
       .funktionen { grid-template-columns: 1fr; }
       .spalte + .spalte details:first-child { border-top: 0; }
       .kopf .knopf { font-size: 15px; padding: 8px 14px; }
-      .bahnen { height: 260px; }
-      .bahn .box { height: 52px; font-size: 18px; }
-      .bahn.belegt::before { bottom: 70px; }
     }
   </style>
 </head>
@@ -212,45 +183,25 @@
 
 <section class="aufmacher">
   <div class="rahmen">
-    <div>
+    <div class="aufmacher-text">
       <h1>Der Abend am Stand. Die Kladde schreibt sich dabei.</h1>
-      <p class="einleitung">
-        StandLotse führt die Standaufsicht durch Belegen, Jugendschutz, Kasse und Feierabend.
-        Jeder Schütze landet dabei vollständig und lesbar in der Schießkladde. Das Ganze läuft
-        auf einem kleinen PC im Schützenhaus, ohne Cloud.
-      </p>
-      <a href="#kontakt" class="knopf">Demo anfragen</a>
-      <a href="#abend">Einen Abend ansehen</a>
-    </div>
-
-    <div class="scheibe">
-      <div class="anlage">
-          <div class="anlage-kopf"><span>10-m-Stand, 20:15 Uhr</span><span>6 von 9 belegt, 1 defekt</span></div>
-          <div class="kugelfang" aria-hidden="true"></div>
-          <div class="bahnen" role="group" aria-label="Stände des 10-m-Stands">
-            <button type="button" class="bahn belegt" data-i="0" aria-pressed="false" aria-label="Stand 1: Linde, Jonas"><span class="box">1</span></button>
-            <button type="button" class="bahn belegt" data-i="1" aria-pressed="false" aria-label="Stand 2: Kiefer, Holger"><span class="box">2</span></button>
-            <button type="button" class="bahn belegt" data-i="2" aria-pressed="false" aria-label="Stand 3: Weide, Monika"><span class="box">3</span></button>
-            <button type="button" class="bahn belegt" data-i="3" aria-pressed="true" aria-label="Stand 4: Reiher, Yvonne"><span class="box">4</span></button>
-            <button type="button" class="bahn belegt" data-i="4" aria-pressed="false" aria-label="Stand 5: Ulme, Dieter (Gast)"><span class="box">5</span></button>
-            <button type="button" class="bahn frei" data-i="5" aria-pressed="false" aria-label="Stand 6: frei"><span class="box">6</span></button>
-            <button type="button" class="bahn belegt" data-i="6" aria-pressed="false" aria-label="Stand 7: Pappel, Karin"><span class="box">7</span></button>
-            <button type="button" class="bahn frei" data-i="7" aria-pressed="false" aria-label="Stand 8: frei"><span class="box">8</span></button>
-            <button type="button" class="bahn defekt" data-i="8" aria-pressed="false" aria-label="Stand 9: als defekt gemeldet"><span class="box">9</span></button>
-            <button type="button" class="bahn frei" data-i="9" aria-pressed="false" aria-label="Stand 10: frei"><span class="box">10</span></button>
-          </div>
-        </div>
-      <div class="eintrag" id="eintrag" aria-live="polite">
-        <div class="eintrag-kopf"><span id="e-titel">Stand 4, belegt</span></div>
-        <p class="eintrag-name" id="e-name">Reiher, Yvonne</p>
-        <dl id="e-daten">
-          <dt>Zeit</dt><dd id="e-zeit">seit 19:20 Uhr</dd>
-          <dt>Waffe</dt><dd id="e-waffe">Luftgewehr, 4,5 mm</dd>
-          <dt>Vermerk</dt><dd id="e-vermerk">13 Jahre, Obhut bestätigt</dd>
-        </dl>
+      <div>
+        <p class="einleitung">
+          StandLotse führt die Standaufsicht durch Belegen, Jugendschutz, Kasse und Feierabend.
+          Jeder Schütze landet dabei vollständig und lesbar in der Schießkladde. Das Ganze läuft
+          auf einem kleinen PC im Schützenhaus, ohne Cloud.
+        </p>
+        <a href="#kontakt" class="knopf">Demo anfragen</a>
+        <a href="#abend">Einen Abend ansehen</a>
       </div>
-      <p class="hinweis leise">Tippen Sie einen Stand an. Beim Beenden wird daraus der Eintrag in der Schießkladde. Alle Namen sind erfunden.</p>
     </div>
+    <figure class="bild aufmacher-bild">
+      <picture>
+        <source media="(max-width: 680px)" srcset="bilder/staende-ausschnitt.webp" width="740" height="500" />
+        <img src="bilder/dashboard-staende.webp" alt="StandLotse am Abend: Standübersicht des 10-m-Stands mit sechs belegten Ständen, je mit Name, Uhrzeit, Waffe und Vermerk „Pauschale“ oder „Standgebühr bezahlt“, darunter die freien Stände" width="1600" height="1000" fetchpriority="high" />
+      </picture>
+      <figcaption>So sieht die Standaufsicht den Abend: wer auf welchem Stand schießt, seit wann und ob bezahlt ist. Alle Namen sind erfunden.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -318,12 +269,8 @@
           <h3>Alle Stände im Blick</h3>
           <p>Wer schießt wo, seit wann, mit Pauschale oder bezahlter Standgebühr. Wer über eine Stunde auf dem Stand steht,
             wird mit „noch da?“ hervorgehoben. Standwechsel, Leihgeräte und Verkauf gehen von hier aus.</p>
-          <p>Ein defekter Stand ist mit einem Tipp gemeldet, auf Wunsch mit E-Mail an den Standwart.</p>
+          <p>Ein defekter Stand ist mit einem Tipp gemeldet, auf Wunsch mit E-Mail an den Standwart. Die Übersicht ganz oben auf dieser Seite ist genau diese Ansicht.</p>
         </div>
-        <figure class="bild">
-          <img src="bilder/dashboard-staende.webp" alt="Standübersicht der 10-m-Anlage: sechs belegte Stände mit Namen, Uhrzeit und Vermerk „Pauschale“ oder „Standgebühr bezahlt“" loading="lazy" width="1600" height="1000" />
-          <figcaption>Läuft auf jedem Tablet, Handy oder PC im Vereinsnetz.</figcaption>
-        </figure>
       </li>
       <li>
         <time>21:50</time>
@@ -552,29 +499,5 @@
     <span><a href="impressum.html">Impressum</a> und <a href="impressum.html#datenschutz">Datenschutz</a></span>
   </div>
 </footer>
-
-<script>
-  // Stände der Draufsicht: zeigt, wer dort schießt. Ohne JavaScript bleibt Stand 4 stehen.
-  (function () {
-    var staende = [["b", "Linde, Jonas", "seit 19:10 Uhr", "Luftgewehr, 4,5 mm", "Standpauschale"], ["b", "Kiefer, Holger", "seit 19:05 Uhr", "Luftpistole, 4,5 mm", "Standpauschale"], ["b", "Weide, Monika", "seit 18:55 Uhr", "Luftgewehr, 4,5 mm", "Standgebühr bezahlt"], ["b", "Reiher, Yvonne", "seit 19:20 Uhr", "Luftgewehr, 4,5 mm", "13 Jahre, Obhut bestätigt"], ["b", "Ulme, Dieter (Gast)", "seit 19:31 Uhr", "Luftgewehr, 4,5 mm", "4,50 € bar bezahlt"], ["f"], ["b", "Pappel, Karin", "seit 19:50 Uhr", "Luftpistole, 4,5 mm", "Standpauschale"], ["f"], ["d"], ["f"]];
-    var bahnen = document.querySelectorAll('.bahn');
-    function setze(id, text) { document.getElementById(id).textContent = text; }
-    function zeige(i) {
-      var st = staende[i], nr = i + 1;
-      var daten = document.getElementById('e-daten');
-      if (st[0] === 'b') {
-        setze('e-titel', 'Stand ' + nr + ', belegt');
-        setze('e-name', st[1]); setze('e-zeit', st[2]); setze('e-waffe', st[3]); setze('e-vermerk', st[4]);
-        daten.hidden = false;
-      } else {
-        setze('e-titel', 'Stand ' + nr);
-        setze('e-name', st[0] === 'f' ? 'Frei. Die Bedienhilfe schlägt immer den nächsten freien Stand vor.' : 'Als defekt gemeldet. Bis zur Reparatur zählt er nicht mit.');
-        daten.hidden = true;
-      }
-      bahnen.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    }
-    bahnen.forEach(function (b, i) { b.addEventListener('click', function () { zeige(i); }); });
-  })();
-</script>
 </body>
 </html>
